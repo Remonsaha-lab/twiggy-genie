@@ -36,6 +36,9 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.24.0
         version: 1.32.3(zod@4.6.7)
+      '@prisma/client':
+        specifier: 6.19.3
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       express:
         specifier: ^5.1.0
         version: 5.3.0
@@ -52,6 +55,9 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: 1.24.0
         version: 1.24.0(zod@4.6.7)
+      '@prisma/client':
+        specifier: 6.19.3
+        version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
       ai:
         specifier: ^6.0.353
         version: 6.0.353(zod@4.6.7)

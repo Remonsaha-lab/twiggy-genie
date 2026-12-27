@@ -199,3 +199,12 @@ model Message {
 
   @@index([conversationId, createdAt])
 }
+
+model WebSession {
+  id String @id @db.Uuid
+  state Json
+  expiresAt DateTime
+  lease String? @db.Uuid
+  leaseUntil DateTime?
+  @@index([expiresAt])
+}

@@ -46,11 +46,16 @@ async function main() {
   assert.ok(dishes.every(dish => restaurantIds.has(dish.restaurantId)), "Unknown restaurant ID");
 
   await db.$transaction(async tx => {
-    for (const row of restaurants) {
-      await tx.restaurant.upsert({ where: { id: row.id }, create: row, update: row });
-    }
-    for (const row of dishes) {
-      await tx.dish.upsert({ where: { id: row.id }, create: row, update: row });
+    if (await tx.restaurant.count() === 0) {
+      await tx.restaurant.createMany({data:restaurants});
+      await tx.dish.createMany({data:dishes});
+    } else {
+      for (const row of restaurants) {
+        await tx.restaurant.upsert({ where: { id: row.id }, create: row, update: row });
+      }
+      for (const row of dishes) {
+        await tx.dish.upsert({ where: { id: row.id }, create: row, update: row });
+      }
     }
     const savedRestaurants = await tx.restaurant.findMany({ where: { id: { in: [...restaurantIds] } }, orderBy: { id: "asc" } });
     const savedDishes = await tx.dish.findMany({ where: { id: { in: [...dishIds] } }, orderBy: { id: "asc" } });

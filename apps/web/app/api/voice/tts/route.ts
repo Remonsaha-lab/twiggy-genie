@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   const session = await current();
   if (!session) return Response.json({ error: "Please sign in first." }, { status: 401 });
 
-  const apiKey = process.env.SARVAM_API_KEY;
+  const apiKey = process.env.SARVAM_API_KEY?.trim();
   if (!apiKey) {
     return Response.json({ error: "Voice output is not configured (missing SARVAM_API_KEY)." }, { status: 503 });
   }

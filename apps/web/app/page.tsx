@@ -128,19 +128,22 @@ export default function Home(){
         return <p className={e.kind} key={i}>{e.text}{e.kind==="text"&&voiceEnabled&&<button type="button" className="speak" aria-label="Read aloud" disabled={voice.state==="speaking"} onClick={()=>void voice.speak(e.text)}>🔊</button>}</p>;
       })}<div ref={end}/></div>
       {(busy || voiceLabel) && <small role="status">{voiceLabel || "Working on your request…"}</small>}
-      <div className="voice-bar" aria-label="Voice ordering controls">
-        <select aria-label="Voice language" value={voice.lang} onChange={e=>voice.setLang(e.target.value as VoiceLang)} disabled={!voiceEnabled||voice.state!=="idle"}>
-          <option value="hinglish">Hinglish</option>
-          <option value="hindi">Hindi</option>
-          <option value="english">English</option>
-        </select>
-        <button type="button" className={voice.handsFree?"voice-on":"voice-off"} disabled={!voiceEnabled} onClick={voice.toggleHandsFree}
-          title={voiceEnabled?"Auto-listen and speak Genie replies":"Set SARVAM_API_KEY to enable voice ordering"}>
-          {voice.handsFree?"Voice mode: On":"Voice mode: Off"}
-        </button>
-        {voice.state!=="idle"&&<button type="button" className="voice-stop" onClick={voice.stopAll}>Stop</button>}
+      <div className="toolbar">
+        <div className="actions">{["Find food","Show cart","Preview cart",...(log.some(e=>e.kind==="receipt")?["Track order"]:[])].map(x=><button disabled={x==="Find food" ? browsing : busy} key={x} onClick={()=>x==="Find food" && busy ? browse() : chat(x)}>{x}</button>)}</div>
+        <div className="voice-bar" aria-label="Voice ordering controls">
+          <select aria-label="Voice language" value={voice.lang} onChange={e=>voice.setLang(e.target.value as VoiceLang)} disabled={!voiceEnabled||voice.state!=="idle"}>
+            <option value="hinglish">Hinglish</option>
+            <option value="hindi">Hindi</option>
+            <option value="english">English</option>
+          </select>
+          <button type="button" className={voice.handsFree?"voice-on":"voice-off"} disabled={!voiceEnabled} onClick={voice.toggleHandsFree}
+            title={voiceEnabled?"Auto-listen and speak Genie replies":"Add SARVAM_API_KEY to Vercel web env vars and redeploy"}>
+            {voice.handsFree?"Voice: On":"Voice: Off"}
+          </button>
+          {voice.state!=="idle"&&<button type="button" className="voice-stop" onClick={voice.stopAll}>Stop</button>}
+        </div>
       </div>
-      <div className="actions">{["Find food","Show cart","Preview cart",...(log.some(e=>e.kind==="receipt")?["Track order"]:[])].map(x=><button disabled={x==="Find food" ? browsing : busy} key={x} onClick={()=>x==="Find food" && busy ? browse() : chat(x)}>{x}</button>)}</div>
+      {!voiceEnabled&&<small className="voice-hint">Voice disabled — add <code>SARVAM_API_KEY</code> to this web app&apos;s environment variables and redeploy.</small>}
       {suggestions && <div className="suggestions">
         <small>search_restaurants · Profile matches</small>
         <div className="dishes">{suggestions.length ? suggestions.map(d=>

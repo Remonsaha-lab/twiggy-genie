@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { connect } from "../../../../lib/mcp";
-import { current, sameOrigin } from "../../../../lib/session";
+import { connect } from "../../../../../lib/mcp";
+import { current, sameOrigin } from "../../../../../lib/session";
 
 export const runtime = "nodejs";
 

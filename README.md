@@ -2,6 +2,20 @@
 
 Genie is a Next.js food-ordering assistant. The web app and external assistants use the same per-user commerce tools over Streamable HTTP. The workspace uses TypeScript, Postgres, Prisma and pnpm 10.30.0.
 
+## Try the deployed app
+
+Open [Genie chat](https://twiggy-genie-gilt-seven.vercel.app/) and start a guest session or create an account. A Bengaluru vegetarian profile with a ₹500 budget can try “Add D0005”, inspect the preview, and reply “yes” to place a simulated order.
+
+External assistants and MCP Inspector can connect to [the production MCP endpoint](https://twiggy-genie-mcp-self.vercel.app/mcp) using Streamable HTTP. Obtain a fresh profile token in PowerShell:
+
+```powershell
+$api = 'https://twiggy-genie-mcp-self.vercel.app'
+$profile = @{city='Bengaluru'; diet='veg'; allergens=@(); budget=500}
+$token = (Invoke-RestMethod -Method Post -Uri "$api/api/eval/token" -ContentType 'application/json' -Body ($profile | ConvertTo-Json)).token
+```
+
+Set the Inspector request header to `Authorization: Bearer <token>` using the returned value, then call `search_restaurants` with `{"query":"Chaat Hub 1"}`. [API health](https://twiggy-genie-mcp-self.vercel.app/health) is public. Production chat sessions and pending approvals persist in PostgreSQL across function invocations. Hosted tracking and cancellation advance the simulator from the order timestamp when queried.
+
 ## Local development
 
 Run commands from the repository root with Node 22 or 24. If the installed pnpm uses a different major version, replace pnpm with npx pnpm@10.30.0.
@@ -51,7 +65,7 @@ Call `preview_order` with `{}` to obtain items, total, delivery details, ETA, co
 
 ### Order tracking and cancellation
 
-The API checks every second and advances each active order after roughly ten seconds per stage. Progress resumes from the persisted status on restart. Each transition and event commit together.
+The local API checks every second and advances each active order after roughly ten seconds per stage. Progress resumes from the persisted status on restart. Each transition and event commit together.
 
 `PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`
 
@@ -63,7 +77,7 @@ Run `.\tests\inspector.ps1` to exercise catalogue, cart, checkout, tracking, can
 
 Open http://127.0.0.1:3000 and select **Sign up**. Enter an email, a password of at least 12 characters, and your delivery profile. Open **Profile & orders** to update your address, city, diet, allergens or default budget and view order history. Profile changes require a new preview before checkout. If the new settings conflict with your cart, you can explicitly choose to clear it. Guest profiles and existing MCP tokens are also supported.
 
-The browser receives an HTTP-only session cookie. The web server keeps the credential, conversation and pending approval in process memory. After a web restart, log in again to recover your profile, cart and orders from PostgreSQL. Each login has its own 24-hour bearer token. Logout revokes the current account token. Run `node apps/web/tests/accounts.mjs` while the web and API are running to exercise account isolation.
+The browser receives an HTTP-only session cookie. The local web server keeps the credential, conversation and pending approval in process memory. After a web restart, log in again to recover your profile, cart and orders from PostgreSQL. Each login has its own 24-hour bearer token. Logout revokes the current account token. Run `node apps/web/tests/accounts.mjs` while the web and API are running to exercise account isolation.
 
 For Gemini, set `GOOGLE_GENERATIVE_AI_API_KEY` in `apps/web/.env.local` and restart the web process. The default model is `gemini-flash-lite-latest`; override it with `GENIE_MODEL`. Free-form turns send the message, recent history and relevant tool results to the model. Local mode supports browsing, adding dish IDs, editing the cart, previewing, approving and tracking.
 

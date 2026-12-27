@@ -24,7 +24,12 @@ export async function POST(req:Request) {
   if(!sameOrigin(req)) return new Response(null,{status:403});
   const s=await current();
   if(!s) return new Response("Session expired. Reload to start again.",{status:401});
-  const body=z.strictObject({message:z.string().trim().min(1).max(2000),seen:z.string().uuid().optional()}).safeParse(await req.json());
+  const body=z.strictObject({
+    message:z.string().trim().min(1).max(2000),
+    seen:z.string().uuid().optional(),
+    phone:z.string().trim().max(32).optional(),
+    requirePhone:z.boolean().optional(),
+  }).safeParse(await req.json());
   if(!body.success) return new Response("Invalid message.",{status:400});
   if(!await acquire(s)) return new Response("Wait for the current turn.",{status:409});
 
@@ -45,7 +50,9 @@ export async function POST(req:Request) {
         const report = req.headers.get("x-genie-metrics")==="1" ? (metrics:import("../../../lib/agent").TurnMetrics) => {
           if(!disconnected) controller.enqueue(encoder.encode(JSON.stringify({kind:"metrics",metrics})+"\n"));
         } : undefined;
-        await runTurn(s,client,body.data.message,body.data.seen,send,report);
+        await runTurn(s,client,body.data.message,body.data.seen,send,report,{
+          phone:body.data.phone,requirePhone:body.data.requirePhone,
+        });
       } catch(e) {send({kind:"error",text:e instanceof Error?e.message:"The request failed."});}
       finally {await release(s);await client?.close();if(!disconnected)controller.close();}
     },

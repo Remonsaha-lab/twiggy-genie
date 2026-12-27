@@ -12,10 +12,10 @@ export type Event =
   | {kind:"user"|"text"|"error"; text:string}
   | {kind:"tool"; name:string; phase:"running"|"done"|"failed"}
   | {kind:"cart"; cart:Cart}
-  | {kind:"preview"; quote:Quote; key:string; extra:boolean}
+  | {kind:"preview"; quote:Quote; key:string; extra:boolean; phone?:string}
   | {kind:"clear"}
   | {kind:"dishes"; dishes:Dish[]}
   | {kind:"catalogue"; page:Browse; results:Catalogue}
-  | {kind:"receipt"; id:string; total:number};
+  | {kind:"receipt"; id:string; total:number; phone?:string};
 export type Send = (event:Event)=>void;
 export const money = (value:number) => "₹" + value.toLocaleString("en-IN");

@@ -117,5 +117,8 @@ code { overflow-wrap: anywhere }
 .voice-on { background: #355735; color: white }
 .voice-stop { background: #992e21; color: white }
 .mic { background: var(--tint); color: var(--accent); border-color: #dcc5b7; min-width: 46px; padding: 10px }
-.mic.active { background: #992e21; color: white; border-color: transparent }
+.mic.active { background: #992e21; color: white; border-color: transparent; animation: mic-pulse 1.1s ease-in-out infinite }
+@keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 #992e2155 } 50% { box-shadow: 0 0 0 8px #992e2100 } }
+.phone-field { margin: 10px 0 8px; font-size: 13px }
+.phone-field input { padding: 8px 10px; font-size: 14px }
 .speak { background: transparent; color: var(--muted); padding: 2px 6px; margin-left: 6px; font-size: 13px; vertical-align: middle }

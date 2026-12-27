@@ -110,8 +110,12 @@ export function useVoice({
       if (cancelledRef.current) { setState("idle"); return; }
       if (resumeListening && handsFreeRef.current) {
         resumed = true;
-        await startRef.current();
-        return;
+        await new Promise(resolve => window.setTimeout(resolve, 220));
+        if (!cancelledRef.current && handsFreeRef.current) {
+          await startRef.current();
+          return;
+        }
+        resumed = false;
       }
     } catch (e) {
       if (!cancelledRef.current) onErrorRef.current((e as Error).message);
@@ -238,7 +242,7 @@ export function useVoice({
           silenceSince = null;
         } else if (heardSpeech) {
           silenceSince ??= Date.now();
-          if (Date.now() - silenceSince >= 1400) {
+          if (Date.now() - silenceSince >= 950) {
             try { recorderRef.current.stop(); } catch {}
           }
         }

@@ -11,8 +11,10 @@ const bodySchema = z.strictObject({
 function toSpeechText(raw: string): string {
   return raw
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "your order ID")
+    .replace(/[✓↗×·🔊🎤■]+/g, "")
     .replace(/[`*_#]+/g, "")
     .replace(/₹\s*(\d[\d,]*)/g, "$1 rupees")
+    .replace(/\n+/g, ". ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 1000);
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
       language_code: parsed.data.language_code,
       model: process.env.SARVAM_TTS_MODEL || "bulbul:v3",
       speaker: process.env.SARVAM_TTS_SPEAKER || "shubh",
-      pace: 1.05,
+      pace: 1.08,
       speech_sample_rate: 22050,
       output_audio_codec: "mp3",
     }),

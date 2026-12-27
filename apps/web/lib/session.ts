@@ -7,6 +7,7 @@ export const base = process.env.TWIGGY_API_URL ?? "http://127.0.0.1:4000";
 export type Session = {
   token:string; until:number; busy:boolean; log:Event[]; city:string;
   pending?:{ quote:Quote; key:string; extra:boolean }; lastOrder?:string;
+  phone?:string; awaitingPhone?:boolean;
   editQuestion?:{ prefix:string; suffix:string; cartId:string; version:number };
   browsing?:Browse;
 };
@@ -59,7 +60,7 @@ export async function acquire(s:Session) {
   const rows=await db.$queryRaw<{state:Session}[]>`UPDATE "WebSession" SET lease=${lease}::uuid,"leaseUntil"=now()+interval '6 minutes'
     WHERE id=${id}::uuid AND "expiresAt">now() AND (lease IS NULL OR "leaseUntil"<now()) RETURNING state`;
   if(!rows.length)return false;
-  for(const key of ["pending","editQuestion","browsing","lastOrder"] as const)delete s[key];
+  for(const key of ["pending","editQuestion","browsing","lastOrder","phone","awaitingPhone"] as const)delete s[key];
   Object.assign(s,rows[0].state);
   leases.set(s,{id,lease});
   return true;

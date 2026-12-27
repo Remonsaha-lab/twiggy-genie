@@ -22,10 +22,13 @@ export default function Home(){
   const [browsing,setBrowsing]=useState(false);
   const [suggestions,setSuggestions]=useState<Dish[]>();
   const [voiceEnabled,setVoiceEnabled]=useState(false);
+  const [phone,setPhone]=useState("");
+  const phoneRef=useRef("");
   const keyRef=useRef<string|undefined>(undefined);
   const busyRef=useRef(true);
   useEffect(()=>{keyRef.current=key;},[key]);
   useEffect(()=>{busyRef.current=busy;},[busy]);
+  useEffect(()=>{phoneRef.current=phone;},[phone]);
   async function browse(){
     setBrowsing(true);
     try {
@@ -52,7 +55,8 @@ export default function Home(){
   function accept(e:Event){
     if(e.kind==="cart")setCart(e.cart);
     if(e.kind==="clear")setKey(undefined);
-    if(e.kind==="preview")setKey(e.key);
+    if(e.kind==="preview"){setKey(e.key);if(e.phone)setPhone(e.phone);}
+    if(e.kind==="receipt"&&e.phone)setPhone(e.phone);
     setLog(prev=>{
       const last=prev.at(-1);
       if(last?.kind==="text" && e.kind==="text")return [...prev.slice(0,-1),{kind:"text",text:last.text+e.text}];
@@ -64,7 +68,7 @@ export default function Home(){
     setBusy(true);busyRef.current=true;setError("");setMessage("");setSuggestions(undefined);
     let spoken="";
     try{
-      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text.trim(),seen:keyRef.current})});
+      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text.trim(),seen:keyRef.current,phone:phoneRef.current.trim()||undefined,requirePhone:true})});
       if(!res.ok||!res.body)throw Error(await res.text());
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buffer="";
       while(true){const {value,done}=await reader.read();if(done)break;buffer+=value;
@@ -81,6 +85,19 @@ export default function Home(){
     return spoken.trim();
   }
   const voice=useVoice({enabled:voiceEnabled,onTranscript:chat,onError:setError});
+  const toggleMicRef=useRef(voice.toggleMic);
+  useEffect(()=>{toggleMicRef.current=voice.toggleMic;},[voice.toggleMic]);
+  useEffect(()=>{
+    if(!active)return;
+    const onKey=(e:KeyboardEvent)=>{
+      if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="m"){
+        e.preventDefault();
+        toggleMicRef.current();
+      }
+    };
+    window.addEventListener("keydown",onKey);
+    return ()=>window.removeEventListener("keydown",onKey);
+  },[active]);
   const voiceLabel=voice.state==="listening"?"Listening… speak now":voice.state==="transcribing"?"Transcribing…":voice.state==="speaking"?"Speaking…":"";
   return <main><header><span className="mark" aria-hidden="true">tg</span><strong>Twiggy Genie</strong>{active&&<small>{city} · {mode} mode</small>}</header>
     {!active?<section className="setup"><div className="signin"><span className="plate" aria-hidden="true"/><AccountEntry/></div><div className="guest"><details open><summary>Start a guest session</summary><p>Choose a delivery city and the limits Genie should use for your order.</p>
@@ -122,8 +139,9 @@ export default function Home(){
           </section>;
         }
         if(e.kind==="dishes")return <div className="dishes" key={i}>{e.dishes.map(d=><button disabled={busy} key={d.dish_id} onClick={()=>chat("Add "+d.dish_id)}>{d.name} · {money(d.price)} <b>＋</b></button>)}</div>;
-        if(e.kind==="receipt")return <article key={i}><h3>Order placed</h3><p>{money(e.total)} · <code>{e.id}</code></p></article>;
+        if(e.kind==="receipt")return <article key={i}><h3>Order placed</h3><p>{money(e.total)} · <code>{e.id}</code>{e.phone&&<small>Contact: {e.phone}</small>}</p></article>;
         if(e.kind==="preview")return <article key={i}><h3>{e.extra?"Confirm high-value order":"Order preview"}</h3>{e.quote.items.map(x=><div className="row" key={x.dish_id}><span>{x.quantity} × {x.name}</span><span>{money(x.line_total)}</span></div>)}<div className="row"><b>Total {money(e.quote.total)}</b><span>~{e.quote.eta_minutes} min</span></div>
+          {key===e.key&&<label className="phone-field">Contact phone (for delivery)<input type="tel" inputMode="tel" placeholder="10-digit mobile e.g. 9876543210" value={phone} onChange={ev=>setPhone(ev.target.value)}/></label>}
           <small>Expires {new Date(e.quote.expires_at).toLocaleTimeString()}</small>{key===e.key&&<button disabled={busy} onClick={()=>chat("yes")}>{e.extra?"Yes, approve total":"Yes, confirm order"}</button>}</article>;
         return <p className={e.kind} key={i}>{e.text}{e.kind==="text"&&voiceEnabled&&<button type="button" className="speak" aria-label="Read aloud" disabled={voice.state==="speaking"} onClick={()=>void voice.speak(e.text)}>🔊</button>}</p>;
       })}<div ref={end}/></div>
@@ -151,7 +169,7 @@ export default function Home(){
             {d.name} · {money(d.price)}
           </button>) : <p>No eligible dishes found.</p>}</div>
       </div>}
-      <form className="composer" onSubmit={e=>{e.preventDefault();chat(message);}}><input aria-label="Message" placeholder={voiceEnabled?"Speak or message Genie (English / Hinglish)…":"Message Genie…"} value={message} onChange={e=>setMessage(e.target.value)}/><button type="button" className={voice.state==="listening"?"mic active":"mic"} aria-label={voice.state==="listening"?"Stop listening":"Speak to Genie"} title={voiceEnabled?"Speak in Hinglish, Hindi or English":"Set SARVAM_API_KEY to enable voice ordering"} disabled={!voiceEnabled||(busy&&voice.state==="idle")} onClick={voice.toggleMic}>{voice.state==="listening"?"■":"🎤"}</button><button disabled={busy||!message.trim()}>Send</button></form>
+      <form className="composer" onSubmit={e=>{e.preventDefault();chat(message);}}><input aria-label="Message" placeholder={voiceEnabled?"Speak (Ctrl+M) or message Genie…":"Message Genie…"} value={message} onChange={e=>setMessage(e.target.value)}/><button type="button" className={voice.state==="listening"?"mic active":"mic"} aria-label={voice.state==="listening"?"Stop listening (Ctrl+M)":"Speak to Genie (Ctrl+M)"} title={voiceEnabled?"Speak in Hinglish, Hindi or English (Ctrl+M)":"Add SARVAM_API_KEY to enable voice ordering"} disabled={!voiceEnabled||(busy&&voice.state==="idle")} onClick={voice.toggleMic}>{voice.state==="listening"?"■":"🎤"}</button><button disabled={busy||!message.trim()}>Send</button></form>
       </section><aside><h2>Your cart</h2>{cart?.items.length?cart.items.map(x=><div className="row" key={x.dish_id}><span>{x.quantity} × {x.name}</span><b>{money(x.line_total)}</b></div>):<p>Your cart is empty.</p>}
       <div className="row total"><b>Total</b><b>{money(cart?.total??0)}</b></div><AccountSettings disabled={busy}/></aside></div>}
       {error&&<p role="alert" className="error">{error}</p>}</main>;

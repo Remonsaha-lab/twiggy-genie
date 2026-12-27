@@ -10,55 +10,7 @@ export const trackingOutput = z.object({
   events: z.array(z.object({ status: z.nativeEnum(OrderStatus), timestamp: z.string().datetime() })),
 });
 
-export interface OrdersTx {
-  $queryRaw<T = unknown>(query: TemplateStringsArray | Prisma.Sql, ...values: unknown[]): Promise<T>;
-  order: {
-    findFirst(args: {
-      where: { id: string; userId: string };
-      select: {
-        id: true;
-        status: true;
-        events: {
-          orderBy: Array<{ createdAt: "asc" } | { id: "asc" }>;
-          select: { status: true; createdAt: true };
-        };
-      };
-    }): Promise<{
-      id: string;
-      status: OrderStatus;
-      events: Array<{ status: OrderStatus; createdAt: Date }>;
-    } | null>;
-    findFirst(args: {
-      where: { id: string; userId: string };
-      select: { createdAt: true; status: true };
-    }): Promise<{ createdAt: Date; status: OrderStatus } | null>;
-    findMany(args: {
-      where: { userId: string };
-      orderBy: { createdAt: "desc" };
-      select: { id: true; status: true; createdAt: true; totalPaise: true };
-    }): Promise<Array<{ id: string; status: OrderStatus; createdAt: Date; totalPaise: number }>>;
-    update(args: { where: { id: string }; data: { status: OrderStatus } }): Promise<unknown>;
-    updateMany(args: {
-      where: { id: string; userId: string; status: { in: OrderStatus[] } };
-      data: { status: OrderStatus };
-    }): Promise<{ count: number }>;
-  };
-  orderEvent: {
-    create(args: {
-      data: { orderId: string; status: OrderStatus; createdAt?: Date };
-    }): Promise<unknown>;
-  };
-}
-
-export interface OrdersDb {
-  order: Pick<OrdersTx["order"], "findMany">;
-  $transaction<R>(
-    fn: (tx: OrdersTx) => Promise<R>,
-    options?: { isolationLevel?: Prisma.TransactionIsolationLevel },
-  ): Promise<R>;
-}
-
-async function readOrder(tx: OrdersTx, userId: string, id: string) {
+async function readOrder(tx: Prisma.TransactionClient, userId: string, id: string) {
   const order = await tx.order.findFirst({
     where: { id, userId },
     select: { id: true, status: true, events: {
@@ -72,10 +24,9 @@ async function readOrder(tx: OrdersTx, userId: string, id: string) {
 }
 
 async function advanceHostedOrder(
-  tx: OrdersTx,
+  tx: Prisma.TransactionClient,
   userId: string,
   id: string,
-  now: () => Date = () => new Date(),
   lock = true,
 ) {
   if (!process.env.VERCEL) return;
@@ -87,25 +38,25 @@ async function advanceHostedOrder(
   let status = order.status;
   for (const [i, [from, to]] of stages.entries()) {
     const due = new Date(order.createdAt.getTime() + 10000 * (i + 1));
-    if (status !== from || due.getTime() > now().getTime()) continue;
+    if (status !== from || due.getTime() > Date.now()) continue;
     await tx.order.update({ where: { id }, data: { status: to } });
     await tx.orderEvent.create({ data: { orderId: id, status: to, createdAt: due } });
     status = to;
   }
 }
 
-export async function listOrders(userId: string, client: OrdersDb = db, now: () => Date = () => new Date()) {
+export async function listOrders(userId: string) {
   const format = (orders: Array<{ id: string; status: OrderStatus; createdAt: Date; totalPaise: number }>) =>
     orders.map(({ totalPaise, ...order }) => ({ ...order, total: totalPaise / 100 }));
   if (!process.env.VERCEL) {
-    const orders = await client.order.findMany({
+    const orders = await db.order.findMany({
       where: { userId },
       orderBy: { createdAt: "desc" },
       select: { id: true, status: true, createdAt: true, totalPaise: true },
     });
     return format(orders);
   }
-  return client.$transaction(async tx => {
+  return db.$transaction(async tx => {
     const rows = await tx.$queryRaw<Array<{ id: string }>>`
       SELECT id FROM "Order"
       WHERE "userId" = ${userId}::uuid
@@ -113,7 +64,7 @@ export async function listOrders(userId: string, client: OrdersDb = db, now: () 
       ORDER BY id FOR UPDATE
     `;
     for (const row of rows) {
-      await advanceHostedOrder(tx, userId, row.id, now, false);
+      await advanceHostedOrder(tx, userId, row.id, false);
     }
     const orders = await tx.order.findMany({
       where: { userId },
@@ -126,28 +77,18 @@ export async function listOrders(userId: string, client: OrdersDb = db, now: () 
   });
 }
 
-export function trackOrder(
-  userId: string,
-  id: string,
-  client: OrdersDb = db,
-  now: () => Date = () => new Date(),
-) {
-  return client.$transaction(async tx => {
-    await advanceHostedOrder(tx, userId, id, now);
+export function trackOrder(userId: string, id: string) {
+  return db.$transaction(async tx => {
+    await advanceHostedOrder(tx, userId, id);
     return readOrder(tx, userId, id);
   }, {
     isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
   });
 }
 
-export function cancelOrder(
-  userId: string,
-  id: string,
-  client: OrdersDb = db,
-  now: () => Date = () => new Date(),
-) {
-  return client.$transaction(async tx => {
-    await advanceHostedOrder(tx, userId, id, now);
+export function cancelOrder(userId: string, id: string) {
+  return db.$transaction(async tx => {
+    await advanceHostedOrder(tx, userId, id);
     const changed = await tx.order.updateMany({
       where: { id, userId, status: { in: ["PLACED", "ACCEPTED"] } }, data: { status: "CANCELLED" },
     });

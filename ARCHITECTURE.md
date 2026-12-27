@@ -96,7 +96,7 @@ sequenceDiagram
     end
 
     Web->>MCP: place_order(confirmation_id, high_value_acknowledged)
-    MCP->>DB: TX: verify owner, expiry, cart version, deep-equal quote, high-value flag; consume confirmation, create Order + OrderEvent(PLACED), close Cart
+    MCP->>DB: TX verify owner, expiry, cart version, quote match, and high-value flag then consume confirmation, create Order and OrderEvent(PLACED), close Cart
     DB-->>MCP: Order receipt
     MCP-->>Web: order_id, status, total
     Web-->>User: receipt + refreshed empty cart
@@ -177,7 +177,7 @@ Genie combines deterministic request handling with a bounded Gemini tool loop (`
   - Named-restaurant checks verify an exact match in `search_restaurants` before calling the LLM, preventing silent substitutions.
   - Clear single-dish/quantity requests and priced category lookups check availability directly through MCP.
 - **Bounded LLM loop**:
-  - Allowed tools: `search_restaurants`, `get_menu`, `view_cart`, `add_to_cart`, `preview_order`, `track_order`, and `cancel_order` (added via `cancelOrderRequest()` in `apps/web/lib/requests.ts`, matching polite order-cancellation phrasings while excluding negations). `place_order` is never exposed to the model.
+  - Allowed tools: `search_restaurants`, `get_menu`, `view_cart`, `add_to_cart`, `edit_cart`, `preview_order`, `track_order`, and `cancel_order` (added via `cancelOrderRequest()` in `apps/web/lib/requests.ts`, matching polite English/Hinglish order-cancellation phrasings while excluding negations). `place_order` is never exposed to the model.
   - Stop conditions: `stepCountIs(7)`, `hasToolCall("preview_order")`, `hasToolCall("add_to_cart")`, or `noMatch || repeated`.
   - Duplicate search/menu calls hit a per-turn cache and set `repeated = true` to halt looping.
   - Independent menu reads can run in parallel; mutating tool calls serialize through a promise chain.
@@ -196,3 +196,21 @@ Genie combines deterministic request handling with a bounded Gemini tool loop (`
 | **ETA calculation** | `prep_minutes + ceil(Haversine_km / 20 * 60)` | Same | Deterministic with zero external routing API dependency; uses city-center coordinates when a user profile lacks `lat`/`lng` |
 | **Eval isolation** | `POST /api/eval/token` creates a fresh user per run | Same | Clean per-intent isolation with zero cross-test contamination; eval rows accumulate unless periodically pruned |
 | **Chat history persistence** | Ephemeral across local web restart | Stored as JSON in `WebSession.state` (24h expiry) | Fast to ship alongside NDJSON event rendering; Prisma's `Conversation`/`Message` tables are modeled for future relational history |
+
+## Voice, Memory, Live Tracking & Contextual Suggestions
+
+Added on top of the core ordering pipeline without weakening any MCP or database invariants:
+
+- **Voice ordering & Hinglish (`apps/web/app/api/voice/*`, `apps/web/app/voice.ts`)**:
+  - `POST /api/voice/stt` forwards browser-recorded audio (max 5 MB, authenticated + same-origin) to Sarvam AI `saaras:v4` (`translit` for Hinglish, `codemix` for Hindi, `translate` for English).
+  - `POST /api/voice/tts` synthesizes concise replies with Sarvam AI `bulbul:v3` (MP3 output, strips markdown/UUIDs).
+  - Client `useVoice` hook uses `MediaRecorder` + `AudioContext` silence detection (`950ms` auto-stop, `25s` cap), hands-free **Voice mode**, and a global `Ctrl+M` (`Cmd+M`) mic shortcut.
+  - Natural spoken confirmations/declines (`isSpokenConfirmation` / `isSpokenDecline`) still require an active matching preview `key`, unexpired quote, and second approval above ₹2,000.
+- **Delivery contact phone prompt (`apps/web/lib/agent.ts`, `apps/web/app/page.tsx`)**:
+  - Interactive browser turns pass `requirePhone: true` so users provide a valid 10-digit Indian mobile number (by voice or inside the preview card) before checkout. Automated evals and external `/mcp` clients omit `requirePhone` and keep the original contract untouched.
+- **Preference memory — G2 (`GET /api/account/usuals`, `apps/api/src/commerce/orders.ts`)**:
+  - Aggregates top 3 dishes, favorite restaurant, and last order from non-cancelled past orders, re-filtered against the user's *current* diet, allergens, city, open status, and budget.
+- **Live order tracking — G3 (`GET /api/orders/[id]/stream`, `apps/web/app/tracking.tsx`)**:
+  - Streams Server-Sent Events (SSE) backed by authenticated MCP `track_order` calls, updating a live 5-step progress card directly inside the chat receipt until `DELIVERED` or `CANCELLED`.
+- **Time-of-day & weather suggestions (`GET /api/account/suggestions`, `apps/api/src/commerce/suggestions.ts`)**:
+  - Combines the current IST meal slot with live weather from Open-Meteo (`2s` timeout, `10-min` per-city cache, graceful time-only fallback) and routes all candidates through `menus(profile, {})`.

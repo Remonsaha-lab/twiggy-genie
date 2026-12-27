@@ -4,7 +4,7 @@ Genie is a Next.js food-ordering assistant. The web app and external assistants 
 
 ## Try the deployed app
 
-Open [Genie chat](https://twiggy-genie-gilt-seven.vercel.app/) and start a guest session or create an account. A Bengaluru vegetarian profile with a ₹500 budget can try “Add D0005”, inspect the preview, and reply “yes” to place a simulated order.
+Open [Genie chat](https://twiggy-genie-gilt-seven.vercel.app/) and start a guest session or create an account. Choose Bengaluru, a vegetarian diet and a ₹500 budget, then type “Add D0005”. Review the preview and enter a 10-digit Indian mobile number under **Contact phone (for delivery)**. For a simulated order, use the example number `9876543210`. Reply “yes” or click **Yes, confirm order**. For totals above ₹2,000, review the total again and reply “yes” a second time or click **Yes, approve total**.
 
 External assistants and MCP Inspector can connect to [the production MCP endpoint](https://twiggy-genie-mcp-self.vercel.app/mcp) using Streamable HTTP. Obtain a fresh profile token in PowerShell:
 
@@ -200,6 +200,8 @@ Vercel automatically sets `VERCEL`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the system diagram, checkout/confirmation sequence, order lifecycle state machine, Prisma data model & composite FK isolation, guardrails, and local vs. Vercel trade-offs.
 
 ## AI usage log
+
+- **OpenAI Codex:** Assisted with architecture and implementation of the commerce API, MCP tools, Genie chat, accounts, cart editing and checkout. Helped build the evaluation and browser tests, investigate failures, deploy to Vercel and Neon, verify the live app, and update the checkout tests and documentation.
 
 - **Runtime & evaluation model:** Free-form chat turns in `apps/web/lib/agent.ts` use Google Gemini via `@ai-sdk/google` and the Vercel AI SDK (`ai`), defaulting to `gemini-flash-lite-latest` (with optional `gemini-helium` `thinkingLevel: "low"`), and benchmarked in `evals/` with `gemini-3.5-flash-lite` (`evals/results.json`, `evals/results-before-fixes.json`, `evals/results-before-cart-edits.json`, `evals/results-after-cart-edits.json`).
 - **Deterministic guardrails:** All catalogue filtering, dietary/allergen/budget checks, cart versioning, confirmation-ID checkout approval (`place_order` is withheld from the model tool list), and order lifecycle transitions execute deterministically in TypeScript and PostgreSQL.

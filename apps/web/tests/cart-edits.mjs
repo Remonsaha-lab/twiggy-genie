@@ -55,6 +55,7 @@ try {
   assert.equal(replacement.restaurantId,original.restaurantId);
   assert.ok(replacement.spiceLevel<original.spiceLevel);
   await edit("Replace "+milder.dish_id+" with D0005",[["D0005",1]]);
+  await page.getByLabel("Contact phone (for delivery)").fill("9876543210");
   await say("yes");
   await page.getByRole("heading",{name:"Order placed"}).waitFor();
   assert.equal(await count(),1);

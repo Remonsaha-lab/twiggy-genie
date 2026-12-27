@@ -39,6 +39,7 @@ try {
   await page.getByText("Checkout paused.",{exact:false}).waitFor();
   assert.equal(await count(),0);
   await say("Preview cart");await yes.waitFor();
+  await page.getByLabel("Contact phone (for delivery)").fill("9876543210");
   await say("yes");
   await page.getByRole("heading",{name:"Order placed"}).waitFor();
   assert.equal(await count(),1);

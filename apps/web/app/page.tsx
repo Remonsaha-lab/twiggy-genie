@@ -3,6 +3,7 @@ import { useEffect,useRef,useState } from "react";
 import type {FormEvent} from "react";
 import {money,type Cart,type Dish,type Event} from "../lib/protocol";
 import {AccountEntry,AccountSettings} from "./account";
+import {LiveOrderCard} from "./tracking";
 import {useVoice,type VoiceLang} from "./voice";
 import "./style.css";
 
@@ -14,6 +15,11 @@ const toolLabels: Record<string,string> = {
 
 const dietLabels = {veg:"Vegetarian", nonveg:"Non-vegetarian", eggetarian:"Eggetarian", jain:"Jain"};
 type SavedPreferences = {diet:keyof typeof dietLabels; allergens:string[]; budget:number};
+type UsualsSummary = {
+  total_orders:number;
+  top_restaurant:{restaurant_id:string; name:string; cuisine:string; order_count:number}|null;
+  top_dishes:(Dish & {restaurant_name:string; order_count:number})[];
+};
 
 export default function Home(){
   const [active,setActive]=useState(false),[busy,setBusy]=useState(true),[mode,setMode]=useState(""),[city,setCity]=useState("Bengaluru");
@@ -22,6 +28,7 @@ export default function Home(){
   const [browsing,setBrowsing]=useState(false);
   const [suggestions,setSuggestions]=useState<Dish[]>();
   const [voiceEnabled,setVoiceEnabled]=useState(false);
+  const [usuals,setUsuals]=useState<UsualsSummary>();
   const [phone,setPhone]=useState("");
   const phoneRef=useRef("");
   const keyRef=useRef<string|undefined>(undefined);
@@ -38,6 +45,13 @@ export default function Home(){
     }catch(e){setError((e as Error).message);}
     finally{setBrowsing(false);}
   }
+  function loadUsuals(){
+    void fetch("/api/account/usuals",{cache:"no-store"})
+      .then(r=>r.ok?r.json():undefined)
+      .then(data=>{if(data)setUsuals(data);})
+      .catch(()=>{});
+  }
+  useEffect(()=>{if(active)loadUsuals();},[active]);
   const end=useRef<HTMLDivElement>(null);
   async function hydrate(r:Response){
     if(!r.ok)throw Error((await r.json().catch(()=>({}))).error || "Could not connect to Genie. Check that the commerce API is running.");
@@ -57,6 +71,7 @@ export default function Home(){
     if(e.kind==="clear")setKey(undefined);
     if(e.kind==="preview"){setKey(e.key);if(e.phone)setPhone(e.phone);}
     if(e.kind==="receipt"&&e.phone)setPhone(e.phone);
+    if(e.kind==="receipt")loadUsuals();
     setLog(prev=>{
       const last=prev.at(-1);
       if(last?.kind==="text" && e.kind==="text")return [...prev.slice(0,-1),{kind:"text",text:last.text+e.text}];
@@ -115,7 +130,13 @@ export default function Home(){
         <li className="budget"><b>Budget</b> {money(preferences.budget)}</li>
       </ul>}
       <div className="messages" aria-label="Conversation">
-      {!log.length&&<p className="welcome"><span className="plate" aria-hidden="true"/>{mode==="Local"?"Browse eligible dishes or enter a dish ID to start.":"What would you like to eat?"}</p>}
+      {!log.length&&<div className="welcome"><span className="plate" aria-hidden="true"/>
+        <p>{mode==="Local"?"Browse eligible dishes or enter a dish ID to start.":"What would you like to eat?"}</p>
+        {usuals && usuals.top_dishes.length>0 && <div className="usuals-box">
+          <small>{usuals.top_restaurant?`Your usual from ${usuals.top_restaurant.name}?`:"Order your usual again?"}</small>
+          <div className="dishes">{usuals.top_dishes.map(d=><button disabled={busy} key={d.dish_id} onClick={()=>chat("Add "+d.dish_id)}>{d.name} · {money(d.price)} <b>＋</b></button>)}</div>
+        </div>}
+      </div>}
       {log.map((e,i)=>{
         if(e.kind==="tool")return e.phase==="running"?<div className="trace" key={i}>↗ {toolLabels[e.name] ?? e.name}… <code>{e.name}</code></div>:<div className="trace" key={i}>{e.phase==="done"?"✓":"×"} <code>{e.name}</code> · {e.phase}</div>;
         if(e.kind==="cart"||e.kind==="clear")return null;
@@ -139,7 +160,7 @@ export default function Home(){
           </section>;
         }
         if(e.kind==="dishes")return <div className="dishes" key={i}>{e.dishes.map(d=><button disabled={busy} key={d.dish_id} onClick={()=>chat("Add "+d.dish_id)}>{d.name} · {money(d.price)} <b>＋</b></button>)}</div>;
-        if(e.kind==="receipt")return <article key={i}><h3>Order placed</h3><p>{money(e.total)} · <code>{e.id}</code>{e.phone&&<small>Contact: {e.phone}</small>}</p></article>;
+        if(e.kind==="receipt")return <article key={i}><h3>Order placed</h3><p>{money(e.total)} · <code>{e.id}</code>{e.phone&&<small>Contact: {e.phone}</small>}</p><LiveOrderCard orderId={e.id}/></article>;
         if(e.kind==="preview")return <article key={i}><h3>{e.extra?"Confirm high-value order":"Order preview"}</h3>{e.quote.items.map(x=><div className="row" key={x.dish_id}><span>{x.quantity} × {x.name}</span><span>{money(x.line_total)}</span></div>)}<div className="row"><b>Total {money(e.quote.total)}</b><span>~{e.quote.eta_minutes} min</span></div>
           {key===e.key&&<label className="phone-field">Contact phone (for delivery)<input type="tel" inputMode="tel" placeholder="10-digit mobile e.g. 9876543210" value={phone} onChange={ev=>setPhone(ev.target.value)}/></label>}
           <small>Expires {new Date(e.quote.expires_at).toLocaleTimeString()}</small>{key===e.key&&<button disabled={busy} onClick={()=>chat("yes")}>{e.extra?"Yes, approve total":"Yes, confirm order"}</button>}</article>;
@@ -147,7 +168,7 @@ export default function Home(){
       })}<div ref={end}/></div>
       {(busy || voiceLabel) && <small role="status">{voiceLabel || "Working on your request…"}</small>}
       <div className="toolbar">
-        <div className="actions">{["Find food","Show cart","Preview cart",...(log.some(e=>e.kind==="receipt")?["Track order"]:[])].map(x=><button disabled={x==="Find food" ? browsing : busy} key={x} onClick={()=>x==="Find food" && busy ? browse() : chat(x)}>{x}</button>)}</div>
+        <div className="actions">{["Find food",...(usuals&&usuals.top_dishes.length?["My usual"]:[]),"Show cart","Preview cart",...(log.some(e=>e.kind==="receipt")?["Track order"]:[])].map(x=><button disabled={x==="Find food" ? browsing : busy} key={x} onClick={()=>x==="Find food" && busy ? browse() : chat(x)}>{x}</button>)}</div>
         <div className="voice-bar" aria-label="Voice ordering controls">
           <select aria-label="Voice language" value={voice.lang} onChange={e=>voice.setLang(e.target.value as VoiceLang)} disabled={!voiceEnabled||voice.state!=="idle"}>
             <option value="hinglish">Hinglish</option>

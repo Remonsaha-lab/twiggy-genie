@@ -168,8 +168,8 @@ No email/password accounts are pre-seeded in the database. Use any of these thre
 | **M5** Guardrails in code | ✅ Done | Server-side transactional checks for city, open status, diet (`veg`/`jain`/`eggetarian`/`nonveg`), normalized allergens, budget, cart version, high-value (`> ₹2,000`) second approval, and omitted `restaurant.description` to block prompt injections |
 | **M6** Evals | ✅ Done | Reproducible `evals/run.ts` + `evals/score.ts` over all 40 intents (**39/40**, `0` constraint violations on `gemini-3.5-flash-lite`) |
 | **G1** Streaming & tool trace | ✅ Done | NDJSON streaming responses, live running/done/failed tool trace, and live cart sidebar |
-| **G2** Preference memory | ❌ Not built | Optional good-to-have |
-| **G3** Live tracking push | ❌ Not built | Optional good-to-have (SSE/WebSocket push into chat) |
+| **G2** Preference memory | ✅ Done | `GET /api/account/usuals` computes top restaurant, top 3 dishes, and last order from past non-cancelled orders (re-filtered against current diet, allergens, city, open status, and budget). Powers welcome-screen `"Your usual from …?"` suggestions, `"My usual"` quick action, and Gemini personalization. |
+| **G3** Live tracking push | ✅ Done | `GET /api/orders/[id]/stream` streams Server-Sent Events (SSE) using authenticated MCP `track_order` calls, updating a live 5-step progress bar and timestamped timeline directly inside the chat receipt card until `DELIVERED` or `CANCELLED`. |
 | **Bonus** | ✅ Done | Voice ordering (speech in/out via Sarvam AI `saaras:v4` STT + `bulbul:v3` TTS with auto silence detection and hands-free mode) & Hinglish/Hindi ordering (`Hinglish`, `Hindi`, `English` selector) |
 
 ## Environment variables

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "../db.js";
 import { authenticate, evalProfile, normalizeAllergens, tokenDigest } from "./eval.js";
 import { cartInclude, CartRejection, lockProfile, validateCartLines } from "../commerce/cart.js";
-import { listOrders } from "../commerce/orders.js";
+import { getUsuals, listOrders } from "../commerce/orders.js";
 
 const credentials = z.strictObject({
   email: z.string().trim().email().max(254).toLowerCase(),
@@ -103,6 +103,9 @@ accounts.put("/profile",async(req,res)=>{
 });
 accounts.get("/orders",async(_req,res)=>{
   res.json(await listOrders(res.locals.profile.userId));
+});
+accounts.get("/usuals",async(_req,res)=>{
+  res.json(await getUsuals(res.locals.profile.userId));
 });
 accounts.post("/logout",async(req,res)=>{
   const token=req.get("Authorization")!.slice(7);

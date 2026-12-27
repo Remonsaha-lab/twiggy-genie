@@ -1,0 +1,25 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "packageManager": "pnpm@10.30.0",
+  "scripts": {
+    "eval": "tsx evals/run.ts",
+    "dev:web": "pnpm --filter @twiggy/web dev",
+    "dev:api": "pnpm --filter @twiggy/api dev",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx packages/db/seed.ts",
+    "typecheck": "tsc --noEmit && pnpm --filter @twiggy/web typecheck"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "dotenv": "^16.6.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prisma": "6.19.3",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3"
+  }
+}

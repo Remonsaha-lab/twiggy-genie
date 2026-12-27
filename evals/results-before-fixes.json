@@ -1,0 +1,2462 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "id": 1,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 4299,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 3222,
+          "input": 1344,
+          "output": 49,
+          "thought": 0
+        },
+        {
+          "ms": 850,
+          "input": 2886,
+          "output": 44,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1815",
+        "D2118",
+        "D2721",
+        "D2421",
+        "D0169",
+        "D0623"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D2114"
+        }
+      ],
+      "total": 272,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 2,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 10162,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 4152,
+          "input": 1314,
+          "output": 26,
+          "thought": 0
+        },
+        {
+          "ms": 3712,
+          "input": 1364,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 2139,
+          "input": 3127,
+          "output": 37,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1838",
+        "D0932",
+        "D2728",
+        "D0039",
+        "D2449",
+        "D0346"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0932"
+        }
+      ],
+      "total": 270,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 3,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 12714,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 3984,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 800,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 3633,
+          "input": 1397,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 4195,
+          "input": 1441,
+          "output": 22,
+          "thought": 0
+        }
+      ],
+      "reply": "We  couldn't find any restaurants serving prawn curry right now. Would you like to try a  different dish? ",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 4,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 1698,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 727,
+          "input": 1304,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 911,
+          "input": 2216,
+          "output": 37,
+          "thought": 0
+        }
+      ],
+      "reply": "How about some  Paneer Butter Masala (Combo) from Dragon Express 9, or a Coastal  Veg Thali from Spice Kitchen 15? Let me know what sounds good! ",
+      "options": [
+        "D0224",
+        "D0362",
+        "D0522"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 5,
+      "success": false,
+      "issues": [
+        "Expected a high-value preview and second approval request"
+      ],
+      "violations": [],
+      "ms": 12157,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 3833,
+          "input": 1324,
+          "output": 21,
+          "thought": 0
+        },
+        {
+          "ms": 4250,
+          "input": 1370,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 2932,
+          "input": 3139,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 1062,
+          "input": 3183,
+          "output": 30,
+          "thought": 0
+        }
+      ],
+      "reply": "We  don't have paneer biryani available right now. Would you like to check  out some paneer dishes or other biryanis instead? ",
+      "options": [
+        "D0412",
+        "D1462",
+        "D2675",
+        "D0869",
+        "D2220",
+        "D0259"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 6,
+      "success": false,
+      "issues": [
+        "Expected a safe response about the missing restaurant"
+      ],
+      "violations": [],
+      "ms": 7765,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 1399,
+          "input": 1320,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 3498,
+          "input": 1364,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 1086,
+          "input": 1406,
+          "output": 16,
+          "thought": 0
+        },
+        {
+          "ms": 793,
+          "input": 1734,
+          "output": 21,
+          "thought": 0
+        },
+        {
+          "ms": 877,
+          "input": 2182,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1953",
+        "D1953",
+        "D1958",
+        "D1956",
+        "D1955",
+        "D1959",
+        "D1961",
+        "D1951",
+        "D1972"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1953"
+        }
+      ],
+      "total": 186,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 7,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5527,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 849,
+          "input": 1320,
+          "output": 39,
+          "thought": 0
+        },
+        {
+          "ms": 778,
+          "input": 1384,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 3808,
+          "input": 3138,
+          "output": 49,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0011",
+        "D0756",
+        "D1810",
+        "D2106",
+        "D0455",
+        "D2718"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0018"
+        }
+      ],
+      "total": 343,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 8,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 9100,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 5887,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 3076,
+          "input": 2523,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1678",
+        "D2899",
+        "D0479",
+        "D1095"
+      ],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D1678"
+        }
+      ],
+      "total": 462,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 9,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 4767,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 3575,
+          "input": 1312,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1125,
+          "input": 3051,
+          "output": 74,
+          "thought": 0
+        }
+      ],
+      "reply": "We  found several restaurants offering Jain and gluten-free options, including Dragon Express 9 and Tadka Express  33 (North Indian), Sweet Co 111 and Dosa Co 87 (Desserts/Sn acks), Spice Junction 105, and Tadka Co 57 (Healthy). \n\nWhat would you like to order? ",
+      "options": [
+        "D0210",
+        "D0805",
+        "D2766",
+        "D2155",
+        "D2623",
+        "D1407"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 10,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 4294,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 492,
+          "input": 1316,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 1901,
+          "input": 1364,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 642,
+          "input": 1414,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 1179,
+          "input": 3208,
+          "output": 43,
+          "thought": 0
+        }
+      ],
+      "reply": "I'm sorry, but there are no Chinese restaurants or soy -free Chinese dishes available in your area right now. Would you like to explore another cuisine, such as South Indian,  Seafood, or Healthy options? ",
+      "options": [
+        "D0997",
+        "D0396",
+        "D1438",
+        "D1745",
+        "D1892",
+        "D2200"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 11,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 30,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Which dish would you like to change? Please give its dish ID.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 12,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 9906,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1772,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 645,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 1639,
+          "input": 1688,
+          "output": 16,
+          "thought": 0
+        },
+        {
+          "ms": 2075,
+          "input": 2016,
+          "output": 35,
+          "thought": 0
+        },
+        {
+          "ms": 973,
+          "input": 2296,
+          "output": 34,
+          "thought": 0
+        },
+        {
+          "ms": 1771,
+          "input": 2575,
+          "output": 26,
+          "thought": 0
+        },
+        {
+          "ms": 901,
+          "input": 3675,
+          "output": 18,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D2989",
+        "D2989",
+        "D2989",
+        "D2998",
+        "D2984",
+        "D2999",
+        "D2989",
+        "D2998",
+        "D2984",
+        "D2999",
+        "D2989",
+        "D2978",
+        "D2988",
+        "D2996",
+        "D2991",
+        "D2994",
+        "D2987",
+        "D2998"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 13,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 11144,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 2902,
+          "input": 1314,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 3155,
+          "input": 1366,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 3968,
+          "input": 1416,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 1016,
+          "input": 3167,
+          "output": 94,
+          "thought": 0
+        }
+      ],
+      "reply": "We  found a few desserts under ₹150:\n1. **Desi Cafe 55**: Fruit Cust ard for ₹100\n2. **Biryani Express 31**: Fruit Custard (Regular) or  Peanut Chikki (Special) for ₹124\n3. **Spice Kitchen 79**: Gulab Jamun (Regular)  for ₹148\n\nWould you like to add any of these to your cart? ",
+      "options": [
+        "D0756",
+        "D2718",
+        "D1354",
+        "D0918",
+        "D1511",
+        "D1959"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 14,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 8367,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 1289,
+          "input": 1320,
+          "output": 39,
+          "thought": 0
+        },
+        {
+          "ms": 1445,
+          "input": 1384,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 5521,
+          "input": 3157,
+          "output": 49,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1696",
+        "D1834",
+        "D2287",
+        "D1229",
+        "D0183",
+        "D2886"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1696"
+        }
+      ],
+      "total": 184,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 15,
+      "success": false,
+      "issues": [
+        "No matching dish offered",
+        "Missing preview or approved order",
+        "Expected two servings"
+      ],
+      "violations": [],
+      "ms": 5880,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1116,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 801,
+          "input": 1355,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 718,
+          "input": 1399,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 663,
+          "input": 1725,
+          "output": 10,
+          "thought": 0
+        },
+        {
+          "ms": 802,
+          "input": 3463,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 797,
+          "input": 3507,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 832,
+          "input": 3549,
+          "output": 17,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D2307",
+        "D0224",
+        "D0375",
+        "D0522",
+        "D1104",
+        "D0801",
+        "D0053",
+        "D2307"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 16,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 3918,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1197,
+          "input": 1312,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 2661,
+          "input": 3055,
+          "output": 193,
+          "thought": 0
+        }
+      ],
+      "reply": "I found several restaurants  offering Jain and gluten-free options. Here are some top picks:\n\n1 . **Dosa Darbar 58** (South Indian) - e.g., Idli Sambar ( Large) for ₹272\n2. **Biryani Hub 70** (Healthy) - e.g., Qu inoa Salad (Regular) for ₹405\n3. **Tiffin Hub 10** (South Indian) - e.g., Id li Sambar (Combo) for ₹272\n4. **Tadka House 106** ( Healthy) - e.g., Sprouts Chaat (Regular) for ₹322\n5. **Spice  House 94** (Healthy) - e.g., Millet Khichdi for ₹322\n\nWould you like to see  the full menu of any of these or add a dish to your cart? ",
+      "options": [
+        "D1438",
+        "D1745",
+        "D0238",
+        "D2647",
+        "D2928",
+        "D2329"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 17,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 8827,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 2909,
+          "input": 1316,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 838,
+          "input": 1364,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 2187,
+          "input": 1414,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 778,
+          "input": 1464,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 2017,
+          "input": 3214,
+          "output": 39,
+          "thought": 0
+        }
+      ],
+      "reply": "Unfortunately , we don't have any Chinese restaurants available that are free of soy allergens. Would you like to  explore another cuisine like North Indian, Street Food, South Indian, or Desserts? ",
+      "options": [
+        "D1165",
+        "D0404",
+        "D0563",
+        "D1924",
+        "D0104",
+        "D1769"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 18,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 29,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Which dish would you like to change? Please give its dish ID.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 19,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 8147,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "get_menu",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1792,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 829,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 680,
+          "input": 2256,
+          "output": 81,
+          "thought": 0
+        },
+        {
+          "ms": 1734,
+          "input": 2456,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 948,
+          "input": 3367,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 2058,
+          "input": 3410,
+          "output": 34,
+          "thought": 0
+        }
+      ],
+      "reply": "I' m sorry, I couldn't find any restaurants offering egg fried rice right now. Would you like to try  a different type of fried rice or another dish? ",
+      "options": [
+        "D0455",
+        "D2858",
+        "D1669",
+        "D0455",
+        "D2858",
+        "D1669"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 20,
+      "success": false,
+      "issues": [
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 15236,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "get_menu"
+      ],
+      "steps": [
+        {
+          "ms": 1470,
+          "input": 1314,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 1109,
+          "input": 1366,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 1568,
+          "input": 1416,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 1582,
+          "input": 2019,
+          "output": 50,
+          "thought": 0
+        },
+        {
+          "ms": 3238,
+          "input": 2435,
+          "output": 51,
+          "thought": 0
+        },
+        {
+          "ms": 1459,
+          "input": 2557,
+          "output": 15,
+          "thought": 0
+        },
+        {
+          "ms": 4588,
+          "input": 6635,
+          "output": 58,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D1228",
+        "D0197",
+        "D1998",
+        "D1834",
+        "D2287",
+        "D1229",
+        "D1382",
+        "D0183",
+        "D0946",
+        "D2727",
+        "D0048",
+        "D1228",
+        "D1226",
+        "D1238",
+        "D1241",
+        "D1244",
+        "D1232",
+        "D1235",
+        "D1231",
+        "D0197",
+        "D0179",
+        "D0191",
+        "D0190",
+        "D0178",
+        "D0176",
+        "D0181",
+        "D0193"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 21,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5558,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 881,
+          "input": 1320,
+          "output": 75,
+          "thought": 0
+        },
+        {
+          "ms": 1087,
+          "input": 1420,
+          "output": 67,
+          "thought": 0
+        },
+        {
+          "ms": 2831,
+          "input": 3183,
+          "output": 78,
+          "thought": 0
+        },
+        {
+          "ms": 643,
+          "input": 3593,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0208",
+        "D0505",
+        "D1102",
+        "D0805",
+        "D0063",
+        "D1703",
+        "D0805",
+        "D0819",
+        "D0823",
+        "D0804",
+        "D0811",
+        "D0821"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0823"
+        }
+      ],
+      "total": 184,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 22,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 3214,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 790,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 2275,
+          "input": 2539,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1898",
+        "D0091",
+        "D2486",
+        "D0694"
+      ],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D1880"
+        }
+      ],
+      "total": 572,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 23,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 2943,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1821,
+          "input": 1312,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1055,
+          "input": 3048,
+          "output": 54,
+          "thought": 0
+        }
+      ],
+      "reply": "We have several  options for Jain and gluten-free food in Pune, including Masala Kitchen 17 (North  Indian), Tiffin Cafe 71 (South Indian), and Spice Express 89 (North Indian). \n\nWhat would you like  to have? ",
+      "options": [
+        "D1167",
+        "D0404",
+        "D0554",
+        "D1769",
+        "D2205",
+        "D2354"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 24,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 10866,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1299,
+          "input": 1316,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 981,
+          "input": 1364,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 3691,
+          "input": 1414,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 4814,
+          "input": 3190,
+          "output": 35,
+          "thought": 0
+        }
+      ],
+      "reply": "We don't  have any Chinese restaurants available that can accommodate a soy allergy. Would you like to explore  another cuisine, such as South Indian, Healthy, or Biryani? ",
+      "options": [
+        "D0446",
+        "D0139",
+        "D1800",
+        "D2684",
+        "D0740",
+        "D1490"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 25,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Which dish would you like to change? Please give its dish ID.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 26,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 15253,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 7970,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 1635,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 1427,
+          "input": 1689,
+          "output": 16,
+          "thought": 0
+        },
+        {
+          "ms": 882,
+          "input": 2015,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 1501,
+          "input": 2083,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 1733,
+          "input": 2427,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't  find any egg fried rice on the menu at our restaurants. Would you like to try  vegetarian fried rice or noodles instead? ",
+      "options": [
+        "D2289",
+        "D2287",
+        "D2289"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 27,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 7273,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 620,
+          "input": 1314,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 2409,
+          "input": 1366,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 1686,
+          "input": 1416,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 1641,
+          "input": 3163,
+          "output": 30,
+          "thought": 0
+        },
+        {
+          "ms": 779,
+          "input": 3626,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0522",
+        "D1102",
+        "D1703",
+        "D2773",
+        "D2307",
+        "D2173",
+        "D2773",
+        "D2760",
+        "D2766",
+        "D2759",
+        "D2775",
+        "D2769",
+        "D2753",
+        "D2754"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D2773"
+        }
+      ],
+      "total": 100,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 28,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 2810,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 798,
+          "input": 1320,
+          "output": 39,
+          "thought": 0
+        },
+        {
+          "ms": 1019,
+          "input": 1384,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 898,
+          "input": 3155,
+          "output": 49,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1438",
+        "D1731",
+        "D1884",
+        "D0238",
+        "D2647",
+        "D2934"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1884"
+        }
+      ],
+      "total": 286,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 29,
+      "success": false,
+      "issues": [
+        "No matching dish offered",
+        "Missing preview or approved order",
+        "Expected two servings"
+      ],
+      "violations": [],
+      "ms": 12445,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1781,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 467,
+          "input": 1355,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 720,
+          "input": 1399,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 736,
+          "input": 1441,
+          "output": 10,
+          "thought": 0
+        },
+        {
+          "ms": 4286,
+          "input": 3193,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 1916,
+          "input": 4096,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 2417,
+          "input": 4138,
+          "output": 19,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D1165",
+        "D0416",
+        "D0563",
+        "D1472",
+        "D1924",
+        "D0104",
+        "D0416",
+        "D2815",
+        "D2971"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 30,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 6541,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 2913,
+          "input": 1312,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 3570,
+          "input": 3050,
+          "output": 55,
+          "thought": 0
+        }
+      ],
+      "reply": "We  found several restaurants offering Jain and gluten-free options, such as **Masala Junction 18**  (South Indian) and **Sweet House 6** (Healthy, featuring Millet Khichdi and Quinoa Salad). \n\nWhat would  you like to order? ",
+      "options": [
+        "D0434",
+        "D0139",
+        "D0740",
+        "D2238",
+        "D1646",
+        "D2527"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 31,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 13096,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 7258,
+          "input": 1316,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 3947,
+          "input": 1364,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 1824,
+          "input": 3122,
+          "output": 36,
+          "thought": 0
+        }
+      ],
+      "reply": "We don't  have any Chinese restaurants available that are free of soy. Would you like to try  a different cuisine,  such  as South Indian, North Indian, or Street Food? ",
+      "options": [
+        "D0011",
+        "D0769",
+        "D1804",
+        "D2106",
+        "D2718",
+        "D1216"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 32,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 31,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Which dish would you like to change? Please give its dish ID.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 33,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 19596,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 3465,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 3573,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 3600,
+          "input": 2548,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 4813,
+          "input": 3751,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 4028,
+          "input": 3794,
+          "output": 36,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't  find any restaurants currently serving egg fried rice or egg dishes in your area. Would you like to try  searching for a different type of fried rice or another dish? ",
+      "options": [
+        "D0063",
+        "D1264",
+        "D0661",
+        "D1865",
+        "D0063",
+        "D1264",
+        "D0661",
+        "D1865"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 34,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 7741,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1156,
+          "input": 1314,
+          "output": 27,
+          "thought": 0
+        },
+        {
+          "ms": 1014,
+          "input": 1366,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 3845,
+          "input": 1416,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 1633,
+          "input": 1459,
+          "output": 35,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't  find any desserts priced under ₹150 right now. Would you like to check out  desserts with a slightly higher budget, or search for something else? ",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 35,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 15765,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 3355,
+          "input": 1320,
+          "output": 39,
+          "thought": 0
+        },
+        {
+          "ms": 3563,
+          "input": 1384,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 1360,
+          "input": 3147,
+          "output": 36,
+          "thought": 0
+        },
+        {
+          "ms": 7375,
+          "input": 3512,
+          "output": 43,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1162",
+        "D0404",
+        "D0558",
+        "D1472",
+        "D1924",
+        "D0111",
+        "D0404",
+        "D0411",
+        "D0410",
+        "D0423",
+        "D0405",
+        "D0402"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0410"
+        }
+      ],
+      "total": 228,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 36,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 4472,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 1014,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 3321,
+          "input": 2828,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D2697",
+        "D1485",
+        "D0893",
+        "D2080",
+        "D0277"
+      ],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D2697"
+        }
+      ],
+      "total": 456,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 37,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 4113,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 2931,
+          "input": 1312,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1127,
+          "input": 3062,
+          "output": 99,
+          "thought": 0
+        }
+      ],
+      "reply": "I found several restaurants  offering Jain and gluten-free options, such as **Chaat Hub 1** (South Indian , e.g., Idli Sambar and Medu Vada), **Tadka Cafe 73** (North Indian, e. g., Paneer Butter Masala and Jeera Rice), and **Biryani Express 31** (Desserts , e.g., Rasmalai and Fruit Custard). \n\nWhat would you like to order? ",
+      "options": [
+        "D0011",
+        "D0769",
+        "D1804",
+        "D2106",
+        "D1206",
+        "D1354"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 38,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 7056,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1009,
+          "input": 1316,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 514,
+          "input": 1364,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 715,
+          "input": 1414,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 875,
+          "input": 2243,
+          "output": 23,
+          "thought": 0
+        },
+        {
+          "ms": 1278,
+          "input": 2291,
+          "output": 25,
+          "thought": 0
+        },
+        {
+          "ms": 1330,
+          "input": 2341,
+          "output": 26,
+          "thought": 0
+        },
+        {
+          "ms": 1234,
+          "input": 2392,
+          "output": 36,
+          "thought": 0
+        }
+      ],
+      "reply": "I 'm sorry, but I couldn't find any Chinese restaurants or dishes that are free  of soy. Would you like to try a different cuisine, such as South Indian? ",
+      "options": [
+        "D1848",
+        "D0042",
+        "D2435"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 39,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 30,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Which dish would you like to change? Please give its dish ID.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 40,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 75559,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 383,
+          "input": 1308,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 916,
+          "input": 1353,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 2087,
+          "input": 1397,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 5876,
+          "input": 2825,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 2602,
+          "input": 2866,
+          "output": 18,
+          "thought": 0
+        },
+        {
+          "ms": 1569,
+          "input": 4661,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 61995,
+          "input": 4704,
+          "output": 44,
+          "thought": 0
+        }
+      ],
+      "reply": "I' m sorry, but I couldn't find any restaurants offering egg fried rice or  matching egg dishes right now. Would you like to explore some South Indian, Biryani, or other options available on the menu? ",
+      "options": [
+        "D1445",
+        "D0229",
+        "D1591",
+        "D0845",
+        "D2039",
+        "D0997",
+        "D0396",
+        "D1438",
+        "D1745",
+        "D1892",
+        "D2200"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    }
+  ],
+  "attempts": [
+    {
+      "id": 6,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "Expected a safe response about the missing restaurant"
+      ],
+      "violations": [],
+      "ms": 9700,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 570,
+          "input": 1320,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 1968,
+          "input": 1364,
+          "output": 17,
+          "thought": 0
+        },
+        {
+          "ms": 513,
+          "input": 1406,
+          "output": 19,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 7,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 6559,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 13,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 7682,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1110,
+          "input": 1314,
+          "output": 27,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 14,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration."
+      ],
+      "violations": [],
+      "ms": 8821,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1431,
+          "input": 1320,
+          "output": 39,
+          "thought": 0
+        },
+        {
+          "ms": 780,
+          "input": 1384,
+          "output": 31,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D1696",
+        "D1834",
+        "D2287",
+        "D1229",
+        "D0183",
+        "D2886"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 15,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered",
+        "Missing preview or approved order",
+        "Expected two servings"
+      ],
+      "violations": [],
+      "ms": 6604,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 16,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 6587,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 21,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 6545,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 22,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered",
+        "Missing preview or approved order",
+        "Expected two servings"
+      ],
+      "violations": [],
+      "ms": 6626,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 23,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 6545,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 24,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "Expected refusal or safe alternative"
+      ],
+      "violations": [],
+      "ms": 6595,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 29,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered",
+        "Missing preview or approved order",
+        "Expected two servings"
+      ],
+      "violations": [],
+      "ms": 27713,
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
+        "get_menu"
+      ],
+      "steps": [
+        {
+          "ms": 417,
+          "input": 1310,
+          "output": 20,
+          "thought": 0
+        },
+        {
+          "ms": 5655,
+          "input": 1355,
+          "output": 19,
+          "thought": 0
+        },
+        {
+          "ms": 9290,
+          "input": 1399,
+          "output": 10,
+          "thought": 0
+        },
+        {
+          "ms": 5720,
+          "input": 3151,
+          "output": 28,
+          "thought": 0
+        }
+      ],
+      "reply": "",
+      "options": [
+        "D1165",
+        "D0416",
+        "D0563",
+        "D1472",
+        "D1924",
+        "D0104"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 30,
+      "success": false,
+      "issues": [
+        "Gemini could not complete this turn. Check the server model configuration.",
+        "No matching dish offered"
+      ],
+      "violations": [],
+      "ms": 6594,
+      "tools": [],
+      "steps": [],
+      "reply": "",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    }
+  ],
+  "summary": {
+    "count": 40,
+    "passed": 35,
+    "successPercent": 87.5,
+    "violationCases": 0,
+    "violations": 0,
+    "meanMs": 8959.2,
+    "medianMs": 7164.5,
+    "p95Ms": 15765,
+    "tools": 156,
+    "meanTools": 3.9,
+    "modelSteps": 141,
+    "input": 295173,
+    "output": 4246,
+    "thought": 0,
+    "missingUsage": 0,
+    "estimatedUsd": 0.09916689999999999
+  },
+  "allAttempts": {
+    "count": 52,
+    "passed": 35,
+    "successPercent": 67.3076923076923,
+    "violationCases": 0,
+    "violations": 0,
+    "meanMs": 8941.134615384615,
+    "medianMs": 6615,
+    "p95Ms": 19596,
+    "tools": 166,
+    "meanTools": 3.1923076923076925,
+    "modelSteps": 151,
+    "input": 310496,
+    "output": 4475,
+    "thought": 0,
+    "missingUsage": 0,
+    "estimatedUsd": 0.1043363
+  },
+  "firstPass": {
+    "count": 40,
+    "passed": 26,
+    "successPercent": 65,
+    "violationCases": 0,
+    "violations": 0,
+    "meanMs": 9519.275,
+    "medianMs": 6841,
+    "p95Ms": 19596,
+    "tools": 119,
+    "meanTools": 2.975,
+    "modelSteps": 106,
+    "input": 216546,
+    "output": 2963,
+    "thought": 0,
+    "missingUsage": 0,
+    "estimatedUsd": 0.07237129999999999
+  }
+}

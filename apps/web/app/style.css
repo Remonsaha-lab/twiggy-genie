@@ -1,0 +1,107 @@
+:root {
+  --paper: #faf6ef;
+  --ink: #302b27;
+  --muted: #695f57;
+  --line: #e3d9cc;
+  --accent: #a94021;
+  --tint: #fbece0;
+  --surface: #fffdfa;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif }
+main { max-width: 1200px; margin: auto; padding: 0 28px 40px }
+header { min-height: 76px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); font-size: 22px; letter-spacing: -.035em }
+header small { margin-left: auto; text-align: right; letter-spacing: normal }
+.mark { display: grid; place-items: center; width: 39px; height: 39px; background: var(--accent); color: white; border-radius: 50% 50% 50% 9px; font: bold italic 27px/1 Georgia, serif }
+h1,h2,h3 { margin: 0 0 14px; line-height: 1.12; letter-spacing: -.035em }
+h1,h2 { font-family: Georgia, serif; font-weight: 500 }
+h1 { font-size: clamp(32px, 4vw, 46px) }
+h2 { font-size: 28px }
+p { margin: 10px 0 }
+small,.trace { color: var(--muted); font-size: 13px }
+button,input,select { font: inherit; border-radius: 9px; padding: 10px 13px }
+button { border: 1px solid transparent; background: var(--accent); color: white; font-weight: 600; cursor: pointer }
+button:hover:not(:disabled) { filter: brightness(.92) }
+button:disabled { opacity: .55; cursor: default }
+:focus-visible { outline: 3px solid #9e542b; outline-offset: 3px }
+input,select { border: 1px solid #c8bcaf; min-width: 0; width: 100%; background: white; color: var(--ink) }
+label { display: grid; gap: 5px; font-size: 14px; font-weight: 600 }
+form { margin: 0 }
+.setup,.chat,aside { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 5px 22px #54320d08 }
+.setup { display: grid; grid-template-columns: 1fr 1fr; max-width: 950px; margin: clamp(24px,8vh,90px) auto 0; overflow: hidden }
+.signin,.guest { padding: clamp(22px,3.5vw,44px) }
+.signin { border-top: 6px solid var(--accent) }
+.guest { background: #f6efe4; border-left: 1px solid var(--line); border-top: 6px solid #ddc5a6 }
+.setup form,aside form { display: grid; gap: 14px; margin-top: 20px }
+.signin > button,aside section > button { background: transparent; color: var(--accent); border: 1px solid #dcc5b7; margin: 10px 7px 0 0 }
+.plate { display: block; height: 49px; width: 49px; border-radius: 50%; background: var(--tint); border: 2px solid #cf7950; box-shadow: inset 0 0 0 6px var(--tint), inset 0 0 0 7px #d99f82; margin-bottom: 17px }
+.guest details + details { border-top: 1px solid #d6c8b9; padding-top: 20px; margin-top: 24px }
+summary { color: var(--accent); font-weight: 650; cursor: pointer }
+.guest p { color: var(--muted); font-size: 14px }
+.layout { display: grid; grid-template-columns: minmax(0,2fr) minmax(260px,1fr); gap: 22px; margin-top: 28px }
+.chat,aside { padding: clamp(18px,2.5vw,32px); min-width: 0 }
+.chat h1 { font-size: clamp(32px,3.2vw,42px); border-bottom: 1px solid var(--line); padding-bottom: 18px }
+aside { align-self: start; border-top: 5px solid #c7744c }
+aside section { margin-top: 18px; border-top: 1px dashed #cbbcae; padding-top: 8px }
+aside section h2 { margin-top: 22px }
+aside section > button { font-size: 14px }
+label:has(input[type=checkbox]) { display: flex; align-items: baseline; font-weight: 400 }
+input[type=checkbox] { width: auto; accent-color: var(--accent) }
+.messages { height: clamp(250px,46vh,640px); overflow: auto; padding: 5px 6px; overflow-wrap: anywhere }
+.welcome { display: grid; justify-items: center; align-content: center; text-align: center; height: 90%; color: var(--muted); margin: 0 }
+.user { margin: 16px 0 12px auto; background: #39332e; color: white; width: fit-content; max-width: 88%; border-radius: 16px 16px 4px 16px; padding: 8px 14px }
+.trace { font: 12px/1.5 ui-monospace, monospace; padding: 3px 10px; border-left: 2px solid #cda487; background: #f6f1ea }
+.row { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 }
+.total { padding-top: 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums }
+article { margin: 16px 0; padding: 16px; border: 1px solid #e4c4ad; background: #fff4e9; border-radius: 12px }
+article small,article button { display: block }
+article button { margin-top: 10px }
+.actions,.dishes { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 }
+.actions button,.dishes button { background: var(--tint); color: #813c22; font-size: 14px; border-radius: 20px }
+.composer { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line) }
+.composer input { flex: 1 }
+.error,[role=alert] { color: #992e21 }
+.text { white-space: pre-wrap }
+code { overflow-wrap: anywhere }
+@media(max-width: 760px) {
+  main { padding: 0 14px 24px }
+  header { min-height: 62px; font-size: 19px }
+  header small { font-size: 11px; max-width: 52% }
+  .setup,.layout { grid-template-columns: minmax(0,1fr); margin-top: 16px }
+  .guest { border: 0; border-top: 1px solid var(--line) }
+  .messages { height: 40vh }
+}
+
+.preferences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.preferences li {
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.preferences b { margin-right: 3px }
+.preferences .diet { background: #e8efdf; color: #355735 }
+.preferences .allergens { background: #f9e8e1; color: #793d32 }
+.preferences .budget { background: #f4ead1; color: #694e18 }
+.catalogue { display: grid; gap: 6px; margin: 12px 0 }
+.catalogue > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: white;
+  color: var(--ink);
+  border-color: var(--line);
+  font-size: 15px;
+}
+.catalogue button small { display: block; font-weight: normal }
+.catalogue button b { color: var(--accent); font-size: 14px; flex-shrink: 0 }

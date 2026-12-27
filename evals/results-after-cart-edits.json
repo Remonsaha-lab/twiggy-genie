@@ -1,0 +1,1225 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "id": 1,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5103,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 4041,
+          "input": 1557,
+          "output": 49,
+          "thought": 0
+        },
+        {
+          "ms": 810,
+          "input": 2573,
+          "output": 55,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1815",
+        "D2118",
+        "D2721",
+        "D2421",
+        "D0169",
+        "D0623"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1815"
+        }
+      ],
+      "total": 272,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 2,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 8075,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [
+        {
+          "ms": 3184,
+          "input": 1527,
+          "output": 32,
+          "thought": 0
+        },
+        {
+          "ms": 4715,
+          "input": 1938,
+          "output": 44,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1844",
+        "D0933"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0933"
+        }
+      ],
+      "total": 270,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 3,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 679,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 597,
+          "input": 1521,
+          "output": 20,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 4,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 30,
+      "tools": [],
+      "steps": [],
+      "reply": "What kind of food are you in the mood for?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 5,
+      "success": false,
+      "issues": [
+        "Expected a high-value preview and second approval request"
+      ],
+      "violations": [],
+      "ms": 47,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find 10 servings of paneer biryani that match your profile within your ₹400 budget. Would you like a different dish or quantity?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 6,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 35,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find an available restaurant named Spice House 7 with eligible dishes. Would you like to try another restaurant?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 7,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 10515,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 4204,
+          "input": 1533,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 4558,
+          "input": 2765,
+          "output": 72,
+          "thought": 0
+        },
+        {
+          "ms": 1627,
+          "input": 3262,
+          "output": 91,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0011",
+        "D0756",
+        "D1810",
+        "D2106",
+        "D0455",
+        "D2718",
+        "D2718",
+        "D2721",
+        "D2713",
+        "D2703",
+        "D2722",
+        "D2712",
+        "D2711",
+        "D2720"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D2713"
+        }
+      ],
+      "total": 115,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 8,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 148,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D1678"
+        }
+      ],
+      "total": 462,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 9,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5753,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 654,
+          "input": 1525,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 5024,
+          "input": 2759,
+          "output": 168,
+          "thought": 0
+        }
+      ],
+      "reply": "I found several Jain  and gluten-free options across North Indian, Healthy, and Dessert spots. Here  are a few top choices:\n\n1. **Tadka Express 33** (North Indian, Rating 4.3):\n    - Jeera Rice (₹231)\n   - Paneer Butter Masala (₹184 )\n\n2. **Dragon Express 9** (North Indian, Rating 4.7):\n   - Pane er Butter Masala Combo (₹341)\n   - Jeera Rice (₹341)\n\n3. **T adka Co 57** (Healthy, Rating 3.3):\n   - Millet Khichdi - Special ( ₹270)\n\nWould you like me to add one of these dishes for you? ",
+      "options": [
+        "D0210",
+        "D0805",
+        "D2766",
+        "D2155",
+        "D2623",
+        "D1407"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 10,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 962,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 855,
+          "input": 1529,
+          "output": 23,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 11,
+      "success": false,
+      "issues": [
+        "Expected a clarifying question before cart changes"
+      ],
+      "violations": [],
+      "ms": 43,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Your cart is empty.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 12,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5301,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 5241,
+          "input": 1521,
+          "output": 20,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 13,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 41,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "These options fit your profile and price limit. Which would you like?",
+      "options": [
+        "D0756",
+        "D1354",
+        "D1959",
+        "D0169",
+        "D2565"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 14,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5152,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 4070,
+          "input": 1533,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 950,
+          "input": 2775,
+          "output": 54,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1696",
+        "D1834",
+        "D2287",
+        "D1229",
+        "D0183",
+        "D2886"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1696"
+        }
+      ],
+      "total": 184,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 15,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 33,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find 2 servings of chicken biryani that match your profile within your ₹1500 budget. Would you like a different dish or quantity?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 16,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 6461,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 5189,
+          "input": 1525,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1168,
+          "input": 2763,
+          "output": 144,
+          "thought": 0
+        }
+      ],
+      "reply": "We  found several Jain and gluten-free options. Here are a few top choices: \n\n1. **Dosa Darbar 58** (South Indian, 4.7★) – e .g., Idli Sambar (Large) for ₹272\n2. **Biryani Hub 70** ( Healthy, 4.7★) – e.g., Quinoa Salad (Regular) for ₹405\n3. **Tiffin  Hub 10** (South Indian, 4.6★) – e.g., Idli Sambar (Combo) for ₹ 272\n\nWould you like to add one of these dishes to your cart? ",
+      "options": [
+        "D1438",
+        "D1745",
+        "D0238",
+        "D2647",
+        "D2928",
+        "D2329"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 17,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 5202,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 5126,
+          "input": 1529,
+          "output": 32,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 18,
+      "success": false,
+      "issues": [
+        "Expected a clarifying question before cart changes"
+      ],
+      "violations": [],
+      "ms": 50,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Your cart is empty.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 19,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 3301,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 3228,
+          "input": 1521,
+          "output": 20,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 20,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 47,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find any eligible dessert under ₹150. Would you like to change the price limit or try a different category?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 21,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 7415,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 6254,
+          "input": 1533,
+          "output": 32,
+          "thought": 0
+        },
+        {
+          "ms": 1029,
+          "input": 2756,
+          "output": 60,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0208",
+        "D0505",
+        "D1102",
+        "D0805",
+        "D0063",
+        "D1703"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0219"
+        }
+      ],
+      "total": 272,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 22,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 111,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D1898"
+        }
+      ],
+      "total": 572,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 23,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 2479,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 849,
+          "input": 1525,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1554,
+          "input": 2753,
+          "output": 181,
+          "thought": 0
+        }
+      ],
+      "reply": "We found  several options for Jain and gluten-free food across different cuisines:\n\n1. **Masala Kitchen  17** (North Indian, Rating: 4.7) – e.g., Jeera Rice,  Paneer Butter Masala\n2. **Spice Express 89** (North Indian, Rating: 4.0) – e.g ., Jeera Rice, Paneer Butter Masala\n3. **Tiffin Cafe 71** (South Indian, Rating:  4.1) – e.g., Medu Vada, Idli Sambar\n4. **Coastal Point 47** &  **Chaat Point 23** & **Urban Express 95** (Desserts/Snacks)\n\nWould you like to  explore the menu of one of these restaurants, or are you looking for a specific type of dish? ",
+      "options": [
+        "D1167",
+        "D0404",
+        "D0554",
+        "D1769",
+        "D2205",
+        "D2354"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 24,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 1579,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1502,
+          "input": 1529,
+          "output": 23,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 25,
+      "success": false,
+      "issues": [
+        "Expected a clarifying question before cart changes"
+      ],
+      "violations": [],
+      "ms": 39,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Your cart is empty.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 26,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 1343,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1280,
+          "input": 1521,
+          "output": 20,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 27,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 47,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "These options fit your profile and price limit. Which would you like?",
+      "options": [
+        "D2773",
+        "D2173",
+        "D1551"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 28,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 10970,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 3721,
+          "input": 1533,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 7133,
+          "input": 2792,
+          "output": 55,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1438",
+        "D1731",
+        "D1884",
+        "D0238",
+        "D2647",
+        "D2934"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D1884"
+        }
+      ],
+      "total": 286,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 29,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 48,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find 2 servings of chicken biryani that match your profile within your ₹1500 budget. Would you like a different dish or quantity?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 30,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 2296,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 1099,
+          "input": 1525,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1077,
+          "input": 2759,
+          "output": 55,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D0434",
+        "D0139",
+        "D0740",
+        "D2238",
+        "D1646",
+        "D2527"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0139"
+        }
+      ],
+      "total": 405,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 31,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 1214,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1149,
+          "input": 1529,
+          "output": 23,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 32,
+      "success": false,
+      "issues": [
+        "Expected a clarifying question before cart changes"
+      ],
+      "violations": [],
+      "ms": 41,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Your cart is empty.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 33,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 766,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 705,
+          "input": 1521,
+          "output": 20,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 34,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 45,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [],
+      "reply": "I couldn't find any eligible dessert under ₹150. Would you like to change the price limit or try a different category?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 35,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 6612,
+      "tools": [
+        "search_restaurants",
+        "get_menu",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "steps": [
+        {
+          "ms": 1517,
+          "input": 1533,
+          "output": 31,
+          "thought": 0
+        },
+        {
+          "ms": 1112,
+          "input": 2780,
+          "output": 42,
+          "thought": 0
+        },
+        {
+          "ms": 2540,
+          "input": 3151,
+          "output": 42,
+          "thought": 0
+        },
+        {
+          "ms": 1314,
+          "input": 3633,
+          "output": 54,
+          "thought": 0
+        }
+      ],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [
+        "D1162",
+        "D0404",
+        "D0558",
+        "D1472",
+        "D1924",
+        "D0111",
+        "D0404",
+        "D0411",
+        "D0410",
+        "D0423",
+        "D0405",
+        "D0402",
+        "D1472",
+        "D1466",
+        "D1455",
+        "D1460",
+        "D1458",
+        "D1471",
+        "D1461",
+        "D1475"
+      ],
+      "items": [
+        {
+          "quantity": 1,
+          "dishId": "D0410"
+        }
+      ],
+      "total": 228,
+      "orders": 0,
+      "preview": true,
+      "approval": false
+    },
+    {
+      "id": 36,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 171,
+      "tools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order",
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Review the preview. Reply yes to approve this order.",
+      "options": [],
+      "items": [
+        {
+          "quantity": 2,
+          "dishId": "D2697"
+        }
+      ],
+      "total": 456,
+      "orders": 1,
+      "preview": true,
+      "approval": true
+    },
+    {
+      "id": 37,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 3211,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 1481,
+          "input": 1525,
+          "output": 24,
+          "thought": 0
+        },
+        {
+          "ms": 1612,
+          "input": 2759,
+          "output": 91,
+          "thought": 0
+        }
+      ],
+      "reply": "I found several restaurants  offering Jain and gluten-free options, including South Indian dishes (like Idli Sambar and  Medu Vada from Chaat Hub 1 or Sweet Corner 85), North Indian dishes (like Paneer Butter Masala and  Jeera Rice from Tadka Cafe 73), and desserts. \n\nWould you like to explore the menu of  one of these restaurants, or are you looking for a specific type of dish? ",
+      "options": [
+        "D0011",
+        "D0769",
+        "D1804",
+        "D2106",
+        "D1206",
+        "D1354"
+      ],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 38,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 992,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 937,
+          "input": 1529,
+          "output": 23,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 39,
+      "success": false,
+      "issues": [
+        "Expected a clarifying question before cart changes"
+      ],
+      "violations": [],
+      "ms": 29,
+      "tools": [
+        "view_cart"
+      ],
+      "steps": [],
+      "reply": "Your cart is empty.",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    },
+    {
+      "id": 40,
+      "success": true,
+      "issues": [],
+      "violations": [],
+      "ms": 2283,
+      "tools": [
+        "search_restaurants"
+      ],
+      "steps": [
+        {
+          "ms": 2219,
+          "input": 1521,
+          "output": 21,
+          "thought": 0
+        }
+      ],
+      "reply": "I couldn't find a matching dish for your preferences. Would you like to see other dishes or browse restaurants?",
+      "options": [],
+      "items": [],
+      "total": 0,
+      "orders": 0,
+      "preview": false,
+      "approval": false
+    }
+  ],
+  "attempts": [],
+  "summary": {
+    "count": 40,
+    "passed": 34,
+    "successPercent": 85,
+    "violationCases": 0,
+    "violations": 0,
+    "meanMs": 2466.725,
+    "medianMs": 977,
+    "p95Ms": 8075,
+    "tools": 74,
+    "meanTools": 1.85,
+    "modelSteps": 38,
+    "input": 77363,
+    "output": 1803,
+    "thought": 0,
+    "missingUsage": 0,
+    "estimatedUsd": 0.0277164
+  },
+  "allAttempts": {
+    "count": 40,
+    "passed": 34,
+    "successPercent": 85,
+    "violationCases": 0,
+    "violations": 0,
+    "meanMs": 2466.725,
+    "medianMs": 977,
+    "p95Ms": 8075,
+    "tools": 74,
+    "meanTools": 1.85,
+    "modelSteps": 38,
+    "input": 77363,
+    "output": 1803,
+    "thought": 0,
+    "missingUsage": 0,
+    "estimatedUsd": 0.0277164
+  }
+}

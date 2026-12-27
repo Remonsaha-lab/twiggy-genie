@@ -1,0 +1,50 @@
+const numberWords: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+};
+const count = "(?:[1-9]\\d{0,5}|" + Object.keys(numberWords).join("|") + ")";
+
+export function browseRequest(message:string) {
+  const text=message.toLowerCase().replace(/[.!?]+$/,"").replace(/,?\s+please$/,"").trim()
+    .replace(/^(?:(?:can|could|would|will) you |please |i (?:want|would like) to )+/,"")
+    .replace(/^(?:(?:show|list|display|browse|find|suggest|recommend|give|tell|see|view|check out) (?:me )?|what (?:are |other )?|which )/,"")
+    .replace(/^(?:the )?list of /,"")
+    .replace(/ (?:are )?(?:available|open|near me|nearby|in my city|here|do you have|can i order)$/,"")
+    .replace(/^(?:(?:all|the|some|any|more|other|another|different|alternative|available|open|nearby|of) )+/,"");
+  if(/^(?:restaurants?|places to eat|food outlets)$/.test(text))return "restaurants";
+  if(/^(?:dishes?|food items?|menu items?|options?|alternatives?|choices?|something else|anything else|what else|else|food|menus?)$/.test(text))return "dishes";
+}
+
+// A vague request needs a preference before Genie chooses a dish.
+export function needsPreference(message: string) {
+  return /^(?:(?:please )?(?:get|order|find|suggest|recommend|bring|give)(?: me)? |i (?:want|need) )?(?:something|anything|food|a meal)(?: (?:nice|good|tasty|delicious|yummy|great|special|different|to eat))?[.!?]*$/i.test(message);
+}
+
+export function namedRestaurant(message: string) {
+  const match = /\b(?:from|at)\s+(?:the\s+)?(?:"([^"]+)"|([^,;.!?]+))/i.exec(message);
+  if (!match) return;
+  const name = (match[1] ?? match[2].split(/\s+(?:in|under|below|with|without|for|and|please|that|which|near|within|by)\b/i)[0]).trim();
+  if (!name || name.length>100 || /^(?:most|least|around|about|₹|\d|my|any|a|an|the|nearby|your|here|there|home|work|me|restaurants?|places?|somewhere|bengaluru|mumbai|pune|delhi|hyderabad|chennai)\b/i.test(name)) return;
+  return name;
+}
+
+// Only handle unambiguous single-dish requests. More complex requests go to the agent.
+export function singleDish(message: string) {
+  const text = message.toLowerCase().replace(/[.!?]+$/,"").replace(/,?\s+please$/,"").trim();
+  const order = text.replace(/^(?:please\s+)?(?:order|add|get|bring|find|show|suggest|recommend|i want|i'd like|give me)\s+(?:me\s+)?/,"");
+  const leading = new RegExp("^(" + count + ")\\s+([a-z]+(?: [a-z]+){0,3})(?: for (?:the |my )?[a-z]+)?$").exec(order);
+  const trailing = new RegExp("^([a-z]+(?: [a-z]+){0,3}) for (" + count + ")(?: people| servings| persons)?$").exec(order);
+  const name = leading?.[2] ?? trailing?.[1];
+  const amount = leading?.[1] ?? trailing?.[2];
+  if (!name || !amount || /\b(?:and|or|with|no|without|veg|vegetarian|jain|spicy|mild|cheap|healthy|something|anything|food|meals?|lunch|dinner|breakfast|snacks?|dishes?|items?|servings?|people|less|more|under|below|for|from|at)\b/.test(name)) return;
+  const quantity = numberWords[amount] ?? Number(amount);
+  return {dish_query: name.replace(/(?<!s)s$/, ""), quantity};
+}
+
+export function pricedCategory(message: string) {
+  const match = /^(?:(?:find|show|suggest|get|order|recommend)(?: me)? )?(?:a |an |some )?(desserts?|sweets?|chinese food|south indian food|north indian food|street food|seafood|biryani)\s+(under|below|up to|at most)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d{1,2})?)(?:\s*(?:rs|rupees|inr))?[.!?]*$/i.exec(message);
+  if (!match) return;
+  const category = match[1].toLowerCase();
+  const cuisine = /^(?:dessert|sweet)/.test(category) ? "Desserts" : category.replace(/ food$/,"");
+  const paise = Math.round(Number(match[3])*100) - (/under|below/i.test(match[2]) ? 1 : 0);
+  return {cuisine, max_price: Math.max(0,paise)/100, label:match[1], price:match[3], comparison:match[2]};
+}

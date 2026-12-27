@@ -38,6 +38,7 @@ export async function GET() {
     const cart=await client.callTool({name:"view_cart",arguments:{}});
     if(cart.isError) throw new Error("Cart unavailable");
     return Response.json({active:true,cart:cart.structuredContent,city:s.city,preferences:{diet,allergens,budget},log:s.log,
-      pending:s.pending?.key,mode:process.env.GOOGLE_GENERATIVE_AI_API_KEY?"Gemini · "+(process.env.GENIE_MODEL || "gemini-flash-lite-latest"):"Local"});
+      pending:s.pending?.key,voiceEnabled:Boolean(process.env.SARVAM_API_KEY),
+      mode:process.env.GOOGLE_GENERATIVE_AI_API_KEY?"Gemini · "+(process.env.GENIE_MODEL || "gemini-flash-lite-latest"):"Local"});
   } finally {await client.close();}
 }

@@ -170,7 +170,7 @@ No email/password accounts are pre-seeded in the database. Use any of these thre
 | **G1** Streaming & tool trace | ✅ Done | NDJSON streaming responses, live running/done/failed tool trace, and live cart sidebar |
 | **G2** Preference memory | ❌ Not built | Optional good-to-have |
 | **G3** Live tracking push | ❌ Not built | Optional good-to-have (SSE/WebSocket push into chat) |
-| **Bonus** | ❌ Not built | Voice ordering, Hinglish, group orders, or time/weather suggestions |
+| **Bonus** | ✅ Done | Voice ordering (speech in/out via Sarvam AI `saaras:v4` STT + `bulbul:v3` TTS with auto silence detection and hands-free mode) & Hinglish/Hindi ordering (`Hinglish`, `Hindi`, `English` selector) |
 
 ## Environment variables
 
@@ -184,6 +184,10 @@ See [`.env.example`](.env.example) for the complete template.
 | `TWIGGY_PUBLIC_HOST` | API runtime (optional) | Extra allowed `Host` header for MCP DNS rebinding protection |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Web runtime (optional) | Set in `apps/web/.env.local`; omit for Local mode |
 | `GENIE_MODEL` | Web runtime (optional) | `gemini-flash-lite-latest` (evals require `gemini-3.5-flash-lite`) |
+| `SARVAM_API_KEY` | Web runtime (optional) | Enables Sarvam AI voice ordering (Hinglish/Hindi/English STT + TTS) in `apps/web` |
+| `SARVAM_STT_MODEL` | Web runtime (optional) | `saaras:v4` |
+| `SARVAM_TTS_MODEL` | Web runtime (optional) | `bulbul:v3` |
+| `SARVAM_TTS_SPEAKER` | Web runtime (optional) | `shubh` |
 | `COOKIE_SECURE` | Web runtime (optional) | Set `true` for HTTPS outside Vercel |
 | `DATASET_DIR` | Seed / evals (optional) | `1797832421911-twiggy_genie_v1/twiggy_genie_v1` |
 | `GENIE_WEB_URL` | Tests / evals (optional) | `http://127.0.0.1:3000` |

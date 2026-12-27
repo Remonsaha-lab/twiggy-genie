@@ -3,6 +3,7 @@ import { useEffect,useRef,useState } from "react";
 import type {FormEvent} from "react";
 import {money,type Cart,type Dish,type Event} from "../lib/protocol";
 import {AccountEntry,AccountSettings} from "./account";
+import {useVoice,type VoiceLang} from "./voice";
 import "./style.css";
 
 const toolLabels: Record<string,string> = {
@@ -20,6 +21,11 @@ export default function Home(){
   const [preferences,setPreferences]=useState<SavedPreferences>();
   const [browsing,setBrowsing]=useState(false);
   const [suggestions,setSuggestions]=useState<Dish[]>();
+  const [voiceEnabled,setVoiceEnabled]=useState(false);
+  const keyRef=useRef<string|undefined>(undefined);
+  const busyRef=useRef(true);
+  useEffect(()=>{keyRef.current=key;},[key]);
+  useEffect(()=>{busyRef.current=busy;},[busy]);
   async function browse(){
     setBrowsing(true);
     try {
@@ -33,7 +39,7 @@ export default function Home(){
   async function hydrate(r:Response){
     if(!r.ok)throw Error((await r.json().catch(()=>({}))).error || "Could not connect to Genie. Check that the commerce API is running.");
     const data=await r.json();setActive(data.active);setPreferences(data.preferences);
-    if(data.active){setCart(data.cart);setKey(data.pending);setLog(data.log);setMode(data.mode);setCity(data.city);}
+    if(data.active){setCart(data.cart);setKey(data.pending);setLog(data.log);setMode(data.mode);setCity(data.city);setVoiceEnabled(Boolean(data.voiceEnabled));}
   }
   useEffect(()=>{fetch("/api/session",{cache:"no-store"}).then(hydrate).catch(e=>setError(e.message)).finally(()=>setBusy(false));},[]);
   useEffect(()=>{if(log.length)end.current?.scrollIntoView({block:"nearest"});},[log]);
@@ -53,17 +59,29 @@ export default function Home(){
       return [...prev,e];
     });
   }
-  async function chat(text:string){
-    if(!text.trim()||busy)return;
-    setBusy(true);setError("");setMessage("");setSuggestions(undefined);
+  async function chat(text:string):Promise<string>{
+    if(!text.trim()||busyRef.current)return "";
+    setBusy(true);busyRef.current=true;setError("");setMessage("");setSuggestions(undefined);
+    let spoken="";
     try{
-      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text.trim(),seen:key})});
+      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text.trim(),seen:keyRef.current})});
       if(!res.ok||!res.body)throw Error(await res.text());
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let buffer="";
       while(true){const {value,done}=await reader.read();if(done)break;buffer+=value;
-        const parts=buffer.split("\n");buffer=parts.pop()??"";for(const part of parts)if(part)accept(JSON.parse(part));}
-    }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+        const parts=buffer.split("\n");buffer=parts.pop()??"";
+        for(const part of parts)if(part){
+          const ev=JSON.parse(part) as Event;
+          accept(ev);
+          if(ev.kind==="text")spoken+=ev.text;
+          else if(ev.kind==="preview")spoken+=` Total ${ev.quote.total} rupees, about ${ev.quote.eta_minutes} minutes.`;
+          else if(ev.kind==="receipt")spoken+=` Order placed for ${ev.total} rupees.`;
+          else if(ev.kind==="error")spoken+=` ${ev.text}`;
+        }}
+    }catch(e){setError((e as Error).message);}finally{setBusy(false);busyRef.current=false;}
+    return spoken.trim();
   }
+  const voice=useVoice({enabled:voiceEnabled,onTranscript:chat,onError:setError});
+  const voiceLabel=voice.state==="listening"?"Listening… speak now":voice.state==="transcribing"?"Transcribing…":voice.state==="speaking"?"Speaking…":"";
   return <main><header><span className="mark" aria-hidden="true">tg</span><strong>Twiggy Genie</strong>{active&&<small>{city} · {mode} mode</small>}</header>
     {!active?<section className="setup"><div className="signin"><span className="plate" aria-hidden="true"/><AccountEntry/></div><div className="guest"><details open><summary>Start a guest session</summary><p>Choose a delivery city and the limits Genie should use for your order.</p>
       <form method="post" onSubmit={start}><label>City<select name="city">{["Bengaluru","Mumbai","Delhi","Hyderabad","Chennai","Pune"].map(x=><option key={x}>{x}</option>)}</select></label>
@@ -107,9 +125,21 @@ export default function Home(){
         if(e.kind==="receipt")return <article key={i}><h3>Order placed</h3><p>{money(e.total)} · <code>{e.id}</code></p></article>;
         if(e.kind==="preview")return <article key={i}><h3>{e.extra?"Confirm high-value order":"Order preview"}</h3>{e.quote.items.map(x=><div className="row" key={x.dish_id}><span>{x.quantity} × {x.name}</span><span>{money(x.line_total)}</span></div>)}<div className="row"><b>Total {money(e.quote.total)}</b><span>~{e.quote.eta_minutes} min</span></div>
           <small>Expires {new Date(e.quote.expires_at).toLocaleTimeString()}</small>{key===e.key&&<button disabled={busy} onClick={()=>chat("yes")}>{e.extra?"Yes, approve total":"Yes, confirm order"}</button>}</article>;
-        return <p className={e.kind} key={i}>{e.text}</p>;
+        return <p className={e.kind} key={i}>{e.text}{e.kind==="text"&&voiceEnabled&&<button type="button" className="speak" aria-label="Read aloud" disabled={voice.state==="speaking"} onClick={()=>void voice.speak(e.text)}>🔊</button>}</p>;
       })}<div ref={end}/></div>
-      {busy && <small role="status">Working on your request…</small>}
+      {(busy || voiceLabel) && <small role="status">{voiceLabel || "Working on your request…"}</small>}
+      <div className="voice-bar" aria-label="Voice ordering controls">
+        <select aria-label="Voice language" value={voice.lang} onChange={e=>voice.setLang(e.target.value as VoiceLang)} disabled={!voiceEnabled||voice.state!=="idle"}>
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">Hindi</option>
+          <option value="english">English</option>
+        </select>
+        <button type="button" className={voice.handsFree?"voice-on":"voice-off"} disabled={!voiceEnabled} onClick={voice.toggleHandsFree}
+          title={voiceEnabled?"Auto-listen and speak Genie replies":"Set SARVAM_API_KEY to enable voice ordering"}>
+          {voice.handsFree?"Voice mode: On":"Voice mode: Off"}
+        </button>
+        {voice.state!=="idle"&&<button type="button" className="voice-stop" onClick={voice.stopAll}>Stop</button>}
+      </div>
       <div className="actions">{["Find food","Show cart","Preview cart",...(log.some(e=>e.kind==="receipt")?["Track order"]:[])].map(x=><button disabled={x==="Find food" ? browsing : busy} key={x} onClick={()=>x==="Find food" && busy ? browse() : chat(x)}>{x}</button>)}</div>
       {suggestions && <div className="suggestions">
         <small>search_restaurants · Profile matches</small>
@@ -118,7 +148,7 @@ export default function Home(){
             {d.name} · {money(d.price)}
           </button>) : <p>No eligible dishes found.</p>}</div>
       </div>}
-      <form className="composer" onSubmit={e=>{e.preventDefault();chat(message);}}><input aria-label="Message" placeholder="Message Genie…" value={message} onChange={e=>setMessage(e.target.value)}/><button disabled={busy||!message.trim()}>Send</button></form>
+      <form className="composer" onSubmit={e=>{e.preventDefault();chat(message);}}><input aria-label="Message" placeholder={voiceEnabled?"Speak or message Genie (English / Hinglish)…":"Message Genie…"} value={message} onChange={e=>setMessage(e.target.value)}/><button type="button" className={voice.state==="listening"?"mic active":"mic"} aria-label={voice.state==="listening"?"Stop listening":"Speak to Genie"} title={voiceEnabled?"Speak in Hinglish, Hindi or English":"Set SARVAM_API_KEY to enable voice ordering"} disabled={!voiceEnabled||(busy&&voice.state==="idle")} onClick={voice.toggleMic}>{voice.state==="listening"?"■":"🎤"}</button><button disabled={busy||!message.trim()}>Send</button></form>
       </section><aside><h2>Your cart</h2>{cart?.items.length?cart.items.map(x=><div className="row" key={x.dish_id}><span>{x.quantity} × {x.name}</span><b>{money(x.line_total)}</b></div>):<p>Your cart is empty.</p>}
       <div className="row total"><b>Total</b><b>{money(cart?.total??0)}</b></div><AccountSettings disabled={busy}/></aside></div>}
       {error&&<p role="alert" className="error">{error}</p>}</main>;

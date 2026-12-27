@@ -105,3 +105,12 @@ code { overflow-wrap: anywhere }
 }
 .catalogue button small { display: block; font-weight: normal }
 .catalogue button b { color: var(--accent); font-size: 14px; flex-shrink: 0 }
+.voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px }
+.voice-bar select { width: auto; padding: 6px 10px; font-size: 13px }
+.voice-bar button { padding: 6px 12px; font-size: 13px; border-radius: 20px }
+.voice-off { background: transparent; color: var(--accent); border-color: #dcc5b7 }
+.voice-on { background: #355735; color: white }
+.voice-stop { background: #992e21; color: white }
+.mic { background: var(--tint); color: var(--accent); border-color: #dcc5b7; min-width: 46px; padding: 10px }
+.mic.active { background: #992e21; color: white; border-color: transparent }
+.speak { background: transparent; color: var(--muted); padding: 2px 6px; margin-left: 6px; font-size: 13px; vertical-align: middle }

@@ -170,7 +170,7 @@ No email/password accounts are pre-seeded in the database. Use any of these thre
 | **G1** Streaming & tool trace | ✅ Done | NDJSON streaming responses, live running/done/failed tool trace, and live cart sidebar |
 | **G2** Preference memory | ✅ Done | `GET /api/account/usuals` computes top restaurant, top 3 dishes, and last order from past non-cancelled orders (re-filtered against current diet, allergens, city, open status, and budget). Powers welcome-screen `"Your usual from …?"` suggestions, `"My usual"` quick action, and Gemini personalization. |
 | **G3** Live tracking push | ✅ Done | `GET /api/orders/[id]/stream` streams Server-Sent Events (SSE) using authenticated MCP `track_order` calls, updating a live 5-step progress bar and timestamped timeline directly inside the chat receipt card until `DELIVERED` or `CANCELLED`. |
-| **Bonus** | ✅ Done | Voice ordering (speech in/out via Sarvam AI `saaras:v4` STT + `bulbul:v3` TTS with auto silence detection and hands-free mode) & Hinglish/Hindi ordering (`Hinglish`, `Hindi`, `English` selector) |
+| **Bonus** | ✅ Done | Voice ordering (Sarvam AI `saaras:v4` STT + `bulbul:v3` TTS, auto silence detection, hands-free mode, `Ctrl+M`), Hinglish/Hindi ordering (`Hinglish`, `Hindi`, `English` selector, spoken confirmations & edits), and time-of-day + live weather suggestions (`GET /api/account/suggestions`, IST meal slot + Open-Meteo) |
 
 ## Environment variables
 

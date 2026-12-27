@@ -121,8 +121,9 @@ code { overflow-wrap: anywhere }
 @keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 #992e2155 } 50% { box-shadow: 0 0 0 8px #992e2100 } }
 .phone-field { margin: 10px 0 8px; font-size: 13px }
 .phone-field input { padding: 8px 10px; font-size: 14px }
-.usuals-box { margin-top: 12px; max-width: 520px }
-.usuals-box .dishes { justify-content: center }
+.usuals-box,.context-box { margin-top: 12px; max-width: 560px }
+.usuals-box .dishes,.context-box .dishes { justify-content: center }
+.context-head { display: block; font-weight: 600; color: var(--ink) }
 .live-track { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d6b69d }
 .live-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px }
 .live-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 14px; background: #e8efdf; color: #355735; font-size: 13px; font-weight: 600 }

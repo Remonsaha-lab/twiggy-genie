@@ -1,7 +1,7 @@
 import { acquire,base,current,forgetSession,release,sameOrigin,saveSession } from "../../../../lib/session";
 
 type Context={params:Promise<{action:string}>};
-const methods:Record<string,string[]>={signup:["POST"],login:["POST"],profile:["GET","PUT"],orders:["GET"],usuals:["GET"],logout:["POST"]};
+const methods:Record<string,string[]>={signup:["POST"],login:["POST"],profile:["GET","PUT"],orders:["GET"],usuals:["GET"],suggestions:["GET"],logout:["POST"]};
 async function handle(req:Request,ctx:Context){
   const {action}=await ctx.params;
   if (!Object.hasOwn(methods,action)||!methods[action].includes(req.method)) return new Response(null,{status:404});

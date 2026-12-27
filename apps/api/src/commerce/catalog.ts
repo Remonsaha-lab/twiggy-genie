@@ -13,7 +13,7 @@ export const filters = {
 const filterSchema = z.object(filters);
 type Filters = z.infer<typeof filterSchema>;
 
-const cityCentres: Record<string, [number, number]> = {
+export const cityCentres: Record<string, [number, number]> = {
   bengaluru: [12.9716, 77.5946], mumbai: [19.076, 72.8777],
   delhi: [28.6139, 77.209], hyderabad: [17.385, 78.4867],
   chennai: [13.0827, 80.2707], pune: [18.5204, 73.8567],

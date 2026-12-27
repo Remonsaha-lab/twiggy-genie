@@ -20,6 +20,11 @@ type UsualsSummary = {
   top_restaurant:{restaurant_id:string; name:string; cuisine:string; order_count:number}|null;
   top_dishes:(Dish & {restaurant_name:string; order_count:number})[];
 };
+type ContextSuggestions = {
+  headline:string;
+  reason:string;
+  dishes:(Dish & {restaurant_name:string; eta_minutes:number; cuisine:string})[];
+};
 
 export default function Home(){
   const [active,setActive]=useState(false),[busy,setBusy]=useState(true),[mode,setMode]=useState(""),[city,setCity]=useState("Bengaluru");
@@ -29,6 +34,7 @@ export default function Home(){
   const [suggestions,setSuggestions]=useState<Dish[]>();
   const [voiceEnabled,setVoiceEnabled]=useState(false);
   const [usuals,setUsuals]=useState<UsualsSummary>();
+  const [contextPicks,setContextPicks]=useState<ContextSuggestions>();
   const [phone,setPhone]=useState("");
   const phoneRef=useRef("");
   const keyRef=useRef<string|undefined>(undefined);
@@ -51,7 +57,13 @@ export default function Home(){
       .then(data=>{if(data)setUsuals(data);})
       .catch(()=>{});
   }
-  useEffect(()=>{if(active)loadUsuals();},[active]);
+  function loadContext(){
+    void fetch("/api/account/suggestions",{cache:"no-store"})
+      .then(r=>r.ok?r.json():undefined)
+      .then(data=>{if(data)setContextPicks(data);})
+      .catch(()=>{});
+  }
+  useEffect(()=>{if(active){loadUsuals();loadContext();}},[active]);
   const end=useRef<HTMLDivElement>(null);
   async function hydrate(r:Response){
     if(!r.ok)throw Error((await r.json().catch(()=>({}))).error || "Could not connect to Genie. Check that the commerce API is running.");
@@ -135,6 +147,11 @@ export default function Home(){
         {usuals && usuals.top_dishes.length>0 && <div className="usuals-box">
           <small>{usuals.top_restaurant?`Your usual from ${usuals.top_restaurant.name}?`:"Order your usual again?"}</small>
           <div className="dishes">{usuals.top_dishes.map(d=><button disabled={busy} key={d.dish_id} onClick={()=>chat("Add "+d.dish_id)}>{d.name} · {money(d.price)} <b>＋</b></button>)}</div>
+        </div>}
+        {contextPicks && contextPicks.dishes.length>0 && <div className="context-box">
+          <small className="context-head">{contextPicks.headline}</small>
+          <small>{contextPicks.reason}</small>
+          <div className="dishes">{contextPicks.dishes.map(d=><button disabled={busy} key={d.dish_id} onClick={()=>chat("Add "+d.dish_id)}>{d.name} · {money(d.price)} · {d.eta_minutes}m <b>＋</b></button>)}</div>
         </div>}
       </div>}
       {log.map((e,i)=>{

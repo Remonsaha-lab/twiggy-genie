@@ -11,12 +11,50 @@ export type Session = {
   browsing?:Browse;
 };
 const root = globalThis as typeof globalThis & { twiggySessions?:Map<string,Session> };
-const db = process.env.VERCEL ? new PrismaClient() : undefined;
+export type SessionDb = {
+  $queryRaw<T = unknown>(query: TemplateStringsArray, ...values: unknown[]): Promise<T>;
+  $executeRaw(query: TemplateStringsArray, ...values: unknown[]): Promise<number>;
+};
+export type SessionCookieStore = {
+  get(name: string): { value: string } | undefined;
+  set(
+    name: string,
+    value: string,
+    options?: {
+      httpOnly?: boolean;
+      sameSite?: true | false | "lax" | "strict" | "none";
+      path?: string;
+      maxAge?: number;
+      secure?: boolean;
+    },
+  ): unknown;
+  delete(name: string): unknown;
+};
+export type SessionStoreTestOverrides = {
+  db?: SessionDb | null;
+  cookies?: (() => Promise<SessionCookieStore>) | null;
+};
+
+let cachedDb: PrismaClient | undefined;
+let testOverrides: SessionStoreTestOverrides | null = null;
+export function setSessionStoreForTest(overrides: SessionStoreTestOverrides | null) {
+  testOverrides = overrides;
+}
+function getDb(): SessionDb | undefined {
+  if (testOverrides && "db" in testOverrides) return testOverrides.db ?? undefined;
+  if (!process.env.VERCEL) return undefined;
+  return (cachedDb ??= new PrismaClient());
+}
+function getCookies(): Promise<SessionCookieStore> {
+  return testOverrides?.cookies ? testOverrides.cookies() : cookies();
+}
+
 const leases = new WeakMap<Session,{id:string;lease:string}>();
 export async function acquire(s:Session) {
+  const db = getDb();
   if (!db) { if(s.busy)return false; s.busy=true;return true; }
-  const id=(await cookies()).get("twiggy_genie")?.value;
-  if(!id)return false;
+  const id=(await getCookies()).get("twiggy_genie")?.value;
+  if(!id || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))return false;
   const lease=randomUUID();
   const rows=await db.$queryRaw<{state:Session}[]>`UPDATE "WebSession" SET lease=${lease}::uuid,"leaseUntil"=now()+interval '6 minutes'
     WHERE id=${id}::uuid AND "expiresAt">now() AND (lease IS NULL OR "leaseUntil"<now()) RETURNING state`;
@@ -29,12 +67,18 @@ export async function acquire(s:Session) {
 export async function release(s:Session){
   s.busy=false;
   const held=leases.get(s);
-  if(db && held)await db.$executeRaw`UPDATE "WebSession" SET state=${JSON.stringify(s)}::jsonb, lease=NULL, "leaseUntil"=NULL WHERE id=${held.id}::uuid AND lease=${held.lease}::uuid`;
+  const db=getDb();
+  try{
+    if(db && held)await db.$executeRaw`UPDATE "WebSession" SET state=${JSON.stringify(s)}::jsonb, lease=NULL, "leaseUntil"=NULL WHERE id=${held.id}::uuid AND lease=${held.lease}::uuid`;
+  }finally{
+    leases.delete(s);
+  }
 }
 const sessions = root.twiggySessions ??= new Map();
 export async function current() {
-  const jar = await cookies();
+  const jar = await getCookies();
   const id = jar.get("twiggy_genie")?.value;
+  const db = getDb();
   if(db){
     if(!id || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))return;
     const rows=await db.$queryRaw<{state:Session}[]>`SELECT state FROM "WebSession" WHERE id=${id}::uuid AND "expiresAt">now()`;
@@ -49,11 +93,12 @@ export async function saveSession(token:string, city:string) {
   await forgetSession();
   const id = randomUUID();
   const state:Session={token,city,until:Date.now()+86_400_000,busy:false,log:[]};
+  const db = getDb();
   if(db){
     await db.$executeRaw`DELETE FROM "WebSession" WHERE "expiresAt"<now()`;
     await db.$executeRaw`INSERT INTO "WebSession" (id,state,"expiresAt") VALUES (${id}::uuid,${JSON.stringify(state)}::jsonb,${new Date(state.until)})`;
   } else sessions.set(id,state);
-  (await cookies()).set("twiggy_genie",id,{ httpOnly:true,sameSite:"strict", path:"/",maxAge:86400,secure:Boolean(process.env.VERCEL)||process.env.COOKIE_SECURE==="true" });
+  (await getCookies()).set("twiggy_genie",id,{ httpOnly:true,sameSite:"strict", path:"/",maxAge:86400,secure:Boolean(process.env.VERCEL)||process.env.COOKIE_SECURE==="true" });
 }
 export function sameOrigin(req:Request) {
   const origin=req.headers.get("origin");
@@ -61,8 +106,9 @@ export function sameOrigin(req:Request) {
 }
 
 export async function forgetSession() {
-  const jar=await cookies();
+  const jar=await getCookies();
   const id=jar.get("twiggy_genie")?.value;
+  const db=getDb();
   if(id && db && /^[0-9a-f-]{36}$/i.test(id))await db.$executeRaw`DELETE FROM "WebSession" WHERE id::text=${id}`;
   if(id)sessions.delete(id);
   jar.delete("twiggy_genie");

@@ -48,3 +48,23 @@ export function pricedCategory(message: string) {
   const paise = Math.round(Number(match[3])*100) - (/under|below/i.test(match[2]) ? 1 : 0);
   return {cuisine, max_price: Math.max(0,paise)/100, label:match[1], price:match[3], comparison:match[2]};
 }
+
+export function cancelOrderRequest(message: string): boolean {
+  const text = message.trim();
+  if (
+    /\b(?:don'?t|do not|doesn'?t|does not|didn'?t|did not|won'?t|will not|wouldn'?t|would not|shouldn'?t|should not|never)\b[^,.!?;]*\b(?:cancel|cancelled|canceled)\b|\bnot\s+(?:to\s+)?(?:(?:want|need|try|going)\s+to\s+|have\s+(?:my|the|this|that)\s+order\s+)?(?:cancel|cancelled|canceled)\b/i.test(
+      text,
+    )
+  ) {
+    return false;
+  }
+  return (
+    /\b(?:cancel|cancelling|canceling)\s+(?:(?:my|the|this|that|last|latest|recent|placed|current|active)\s+)*(?:(?:[\w-]+\s+){0,2}order\b|delivery\b|(?:it|that|this)(?=\s*(?:[,?.!]|$|for\s+me\b|now\b|please\b))|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b)/i.test(
+      text,
+    ) ||
+    /^(?:(?:please\s+|(?:can|could|would|will)\s+you\s+(?:please\s+)?|i(?:'d|\s+would|\s+want|\s+need)?\s+(?:like\s+)?to\s+|help\s+me\s+)*)cancel(?:\s+for\s+me)?(?:\s*,?\s*please)?[.!?]*$/i.test(
+      text,
+    ) ||
+    /\border\b[^.!?]*\b(?:cancel|cancelled|canceled)\b/i.test(text)
+  );
+}

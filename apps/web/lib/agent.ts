@@ -1,4 +1,4 @@
-import { browseRequest, namedRestaurant, needsPreference, pricedCategory, singleDish } from "./requests";
+import { browseRequest, cancelOrderRequest, namedRestaurant, needsPreference, pricedCategory, singleDish } from "./requests";
 import { randomUUID } from "node:crypto";
 import { streamText, jsonSchema, dynamicTool, stepCountIs, hasToolCall } from "ai";
 import { google } from "@ai-sdk/google";
@@ -233,7 +233,7 @@ async function executeTurn(s:Session, client:Client, message:string, seen:string
 
   const discovered=await client.listTools();
   const allowed=new Set(["search_restaurants","get_menu","view_cart","add_to_cart","preview_order","track_order"]);
-  if(/^cancel\b/i.test(message)) allowed.add("cancel_order");
+  if (cancelOrderRequest(message)) allowed.add("cancel_order");
   let added=false;
   let requestedBudget: number | undefined;
   let noMatch=false;

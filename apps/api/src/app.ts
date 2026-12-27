@@ -8,6 +8,28 @@ import { catalogueServer } from "./mcp/tools.js";
 const allowedHosts = [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.TWIGGY_PUBLIC_HOST].filter((host): host is string => Boolean(host));
 const app = createMcpExpressApp(allowedHosts.length ? { allowedHosts } : {});
 app.use("/api/account",accounts);
+app.get("/", (_req, res) => res.json({
+  service: "twiggy-genie-api",
+  status: "ok",
+  endpoints: {
+    health: "/health",
+    evalToken: "POST /api/eval/token",
+    mcp: "POST /mcp",
+    accounts: "/api/account",
+  },
+  tools: [
+    "search_restaurants",
+    "browse_catalog",
+    "get_menu",
+    "view_cart",
+    "add_to_cart",
+    "edit_cart",
+    "preview_order",
+    "place_order",
+    "track_order",
+    "cancel_order",
+  ],
+}));
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 
 app.post("/api/eval/token", async (req, res) => {

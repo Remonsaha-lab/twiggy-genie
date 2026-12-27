@@ -14,7 +14,7 @@ $profile = @{city='Bengaluru'; diet='veg'; allergens=@(); budget=500}
 $token = (Invoke-RestMethod -Method Post -Uri "$api/api/eval/token" -ContentType 'application/json' -Body ($profile | ConvertTo-Json)).token
 ```
 
-Set the Inspector request header to `Authorization: Bearer <token>` using the returned value, then call `search_restaurants` with `{"query":"Chaat Hub 1"}`. [API health](https://twiggy-genie-mcp-self.vercel.app/health) is public. Production chat sessions and pending approvals persist in PostgreSQL across function invocations. Hosted tracking and cancellation advance the simulator from the order timestamp when queried.
+Set the Inspector request header to `Authorization: Bearer <token>` using the returned value, then call `search_restaurants` with `{"query":"Chaat Hub 1"}`. [API health](https://twiggy-genie-mcp-self.vercel.app/health) is public. Production chat sessions and pending approvals persist in PostgreSQL across function invocations. Hosted tracking, cancellation, and account order history advance elapsed stages from the order timestamp when queried.
 
 ## Local development
 
@@ -148,3 +148,55 @@ This browser test used a new Pune vegetarian profile with no listed allergens an
 | Second “yes” | Genie placed the order and emptied the cart | 1 |
 
 The saved order matched the preview's confirmation ID, quantity and total. This separate test leaves the original 40-intent score at 39/40.
+
+## Test logins & access
+
+No email/password accounts are pre-seeded in the database. Use any of these three paths:
+
+- **Sign up (recommended for full account persistence):** Open [Genie chat](https://twiggy-genie-gilt-seven.vercel.app/), click **Sign up**, enter any email, a password of at least 12 characters, and a delivery profile.
+- **Guest session:** Use **Start a guest session** on the landing screen to create an isolated profile in one click (no password required).
+- **Automated eval / MCP token:** Send `POST /api/eval/token` with `{"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}` to mint a fresh isolated user and 24-hour bearer token, usable in `/mcp` or via **Connect an existing MCP profile** in the web app.
+
+## Feature status
+
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| **M1** Auth & profile | ✅ Done | Signup/login (`scrypt` + `timingSafeEqual`), 24h SHA-256-digested bearer tokens, per-user isolation with composite FKs, HTTP-only `SameSite=Strict` cookies |
+| **M2** Commerce API | ✅ Done | Seeded 120 restaurants / 3,000 dishes, filters, Haversine ETA, closed-restaurant blocking, 5-stage order lifecycle + cancellation window (on-demand catch-up on Vercel across `track_order`, `cancel_order`, and `GET /api/account/orders`) |
+| **M3** MCP server | ✅ Done | Stateless Streamable HTTP `/mcp` with typed input/output schemas, bearer auth, all 8 required tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`) plus `browse_catalog` and `edit_cart`, 2-minute expiring confirmation IDs |
+| **M4** Genie agent | ✅ Done | Multi-turn cart edits, clarifying questions on ambiguous/empty-cart requests, exact restaurant matching, preview + explicit `yes` approval (`place_order` withheld from LLM tool list) |
+| **M5** Guardrails in code | ✅ Done | Server-side transactional checks for city, open status, diet (`veg`/`jain`/`eggetarian`/`nonveg`), normalized allergens, budget, cart version, high-value (`> ₹2,000`) second approval, and omitted `restaurant.description` to block prompt injections |
+| **M6** Evals | ✅ Done | Reproducible `evals/run.ts` + `evals/score.ts` over all 40 intents (**39/40**, `0` constraint violations on `gemini-3.5-flash-lite`) |
+| **G1** Streaming & tool trace | ✅ Done | NDJSON streaming responses, live running/done/failed tool trace, and live cart sidebar |
+| **G2** Preference memory | ❌ Not built | Optional good-to-have |
+| **G3** Live tracking push | ❌ Not built | Optional good-to-have (SSE/WebSocket push into chat) |
+| **Bonus** | ❌ Not built | Voice ordering, Hinglish, group orders, or time/weather suggestions |
+
+## Environment variables
+
+See [`.env.example`](.env.example) for the complete template.
+
+| Variable | Scope | Default / Notes |
+| --- | --- | --- |
+| `DATABASE_URL` | Required (API, DB, evals, Vercel web) | PostgreSQL connection URL |
+| `PORT` | API runtime (optional) | `4000` |
+| `TWIGGY_API_URL` | Web runtime / tests (optional) | `http://127.0.0.1:4000` |
+| `TWIGGY_PUBLIC_HOST` | API runtime (optional) | Extra allowed `Host` header for MCP DNS rebinding protection |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Web runtime (optional) | Set in `apps/web/.env.local`; omit for Local mode |
+| `GENIE_MODEL` | Web runtime (optional) | `gemini-flash-lite-latest` (evals require `gemini-3.5-flash-lite`) |
+| `COOKIE_SECURE` | Web runtime (optional) | Set `true` for HTTPS outside Vercel |
+| `DATASET_DIR` | Seed / evals (optional) | `1797832421911-twiggy_genie_v1/twiggy_genie_v1` |
+| `GENIE_WEB_URL` | Tests / evals (optional) | `http://127.0.0.1:3000` |
+| `CHROME_PATH` | Browser tests (optional) | Overrides auto-detected Chrome/Brave executable path |
+
+Vercel automatically sets `VERCEL`, `VERCEL_URL`, and `VERCEL_PROJECT_PRODUCTION_URL` in production.
+
+## Architecture & docs
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the system diagram, checkout/confirmation sequence, order lifecycle state machine, Prisma data model & composite FK isolation, guardrails, and local vs. Vercel trade-offs.
+
+## AI usage log
+
+- **Runtime & evaluation model:** Free-form chat turns in `apps/web/lib/agent.ts` use Google Gemini via `@ai-sdk/google` and the Vercel AI SDK (`ai`), defaulting to `gemini-flash-lite-latest` (with optional `gemini-helium` `thinkingLevel: "low"`), and benchmarked in `evals/` with `gemini-3.5-flash-lite` (`evals/results.json`, `evals/results-before-fixes.json`, `evals/results-before-cart-edits.json`, `evals/results-after-cart-edits.json`).
+- **Deterministic guardrails:** All catalogue filtering, dietary/allergen/budget checks, cart versioning, confirmation-ID checkout approval (`place_order` is withheld from the model tool list), and order lifecycle transitions execute deterministically in TypeScript and PostgreSQL.
+- **Development assistance:** Antigravity (Gemini) was used to audit the repository against the Round 2 brief and submission checklist, author `ARCHITECTURE.md`, update `README.md` / `.env.example` / `.gitignore`, and apply the three targeted fixes (`listOrders` hosted status advancement, `acquire`/`release` `WebSession` persistence on profile `PUT`, and `cancelOrderRequest` polite phrasing matching). Earlier development sessions are not retroactively logged here.

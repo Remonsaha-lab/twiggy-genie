@@ -4,3 +4,6 @@ node_modules/
 .local/
 .next/
 *.tsbuildinfo
+
+.vercel/
+.env.*.local

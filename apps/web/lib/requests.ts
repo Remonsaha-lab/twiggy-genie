@@ -68,3 +68,28 @@ export function cancelOrderRequest(message: string): boolean {
     /\border\b[^.!?]*\b(?:cancel|cancelled|canceled|रद्द)\b/i.test(text)
   );
 }
+
+export function isSpokenConfirmation(message: string): boolean {
+  const text = message.trim();
+  if (!text || text.includes("?")) return false;
+  const normalized = text.replace(/\b(kar|bhej)\s+do\b/gi, "$1do");
+  if (
+    /\b(?:no|nope|nahi|nahin|naa|not|don'?t|do\s+not|mat|wait|ruko|stop|cancel|hold|but|change|edit|swap|replace|remove|delete|add|minus|plus|instead|actually|ek|do|teen|char|one|two|three|four|\d)\b|नहीं|मत|रुको|रद्द/i.test(
+      normalized,
+    )
+  ) {
+    return false;
+  }
+  return /^(?:(?:yes|yeah|yep|yup|sure|ok|okay|haan|ha|hanji|ji|theek\s*hai|thik\s*hai|confirm|please|go\s+ahead|place|order|kardo|kar\s*dijiye|kar\s*dena|it|the|my|this|that|now|bhejdo|done|final|हाँ|जी|ठीक\s*है|ऑर्डर|कर\s*दो|पक्का)[\s,.!?।-]*)+$/i.test(
+    normalized,
+  ) &&
+    /\b(?:yes|yeah|yep|yup|sure|ok|okay|haan|ha|hanji|theek\s*hai|thik\s*hai|confirm|go\s+ahead|place|kardo|kar\s*dijiye|bhejdo|done|final)\b|हाँ|ठीक\s*है|कर\s*दो|पक्का/i.test(
+      normalized,
+    );
+}
+
+export function isSpokenDecline(message: string): boolean {
+  return /^(?:no|nope|stop|never\s+mind|nahi|nahin|naa|mat\s+karo|ruko|rehne\s*do|chhodo|cancel\s+it|नहीं|मत\s*करो|रुको|रहने\s*दो)[.!?।]*$/i.test(
+    message.trim(),
+  );
+}

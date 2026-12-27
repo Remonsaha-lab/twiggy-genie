@@ -1,4 +1,4 @@
-import { browseRequest, cancelOrderRequest, namedRestaurant, needsPreference, pricedCategory, singleDish } from "./requests";
+import { browseRequest, cancelOrderRequest, isSpokenConfirmation, isSpokenDecline, namedRestaurant, needsPreference, pricedCategory, singleDish } from "./requests";
 import { randomUUID } from "node:crypto";
 import { streamText, jsonSchema, dynamicTool, stepCountIs, hasToolCall } from "ai";
 import { google } from "@ai-sdk/google";
@@ -83,7 +83,7 @@ async function executeTurn(s:Session, client:Client, message:string, seen:string
     const saved = extractIndianPhone(options.phone);
     if (saved) s.phone = saved;
   }
-  const yes=/^(?:yes|haan|ha|haan\s*ji|hanji|ji\s*haan|theek\s*hai|thik\s*hai|confirm|order\s+kar\s*do|हाँ|हाँ\s*जी|जी\s*हाँ|ठीक\s*है)[.!?।]*$/i.test(message.trim());
+  const yes=isSpokenConfirmation(message);
   const pending=s.pending;
   const question=s.editQuestion;
   delete s.editQuestion;
@@ -117,7 +117,7 @@ async function executeTurn(s:Session, client:Client, message:string, seen:string
     send({kind:"receipt",id:s.lastOrder,total:Number(order.total),phone:s.phone});await call("view_cart"); return;
   }
   delete s.pending; delete s.awaitingPhone; send({kind:"clear"});
-  if(/^(?:no|stop|never mind|nahi|nahin|naa|mat\s+karo|ruko|नहीं|मत\s*करो|रुको)[.!?।]*$/i.test(message.trim())) {send({kind:"text",text:"Checkout paused. Your items are still in the cart."});return;}
+  if(isSpokenDecline(message)) {send({kind:"text",text:"Checkout paused. Your items are still in the cart."});return;}
   if(/^(preview( my)?( order| cart)?|checkout)$/i.test(message)) {await preview();return;}
   const add=/^add (D\d{4})(?:\s+[x×]\s*(\d+))?$/i.exec(message);
   if(add) {await call("add_to_cart",{dish_id:add[1].toUpperCase(),quantity:Number(add[2]??1)});await preview();return;}
